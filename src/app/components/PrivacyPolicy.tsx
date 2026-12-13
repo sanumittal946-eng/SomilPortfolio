@@ -7,7 +7,7 @@ interface PrivacyPolicyProps {
 }
 
 export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
 
   useEffect(() => {
     const isDarkNow = document.documentElement.classList.contains('dark');
@@ -20,10 +20,10 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
     setTheme(nextTheme);
     if (nextTheme === 'dark') {
       document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
+      localStorage.setItem('somil-theme-v2', 'dark');
     } else {
       document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+      localStorage.setItem('somil-theme-v2', 'light');
     }
   };
 
@@ -98,8 +98,8 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           
           {/* Header Title */}
           <div className="border-b border-border dark:border-glass-white/10 pb-8 mb-8">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary-container/30 bg-primary-container/10 text-primary-container text-xs font-label-caps uppercase tracking-wider font-bold mb-4">
-              <Shield size={14} />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border bg-muted text-secondary text-xs font-mono uppercase tracking-wider font-semibold mb-4">
+              <Shield size={13} />
               Legal &amp; Data Protection
             </div>
             <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-black text-on-surface tracking-tight mb-3">
@@ -175,7 +175,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
                   href="https://sanumittal946-eng.github.io/SomilPortfolio/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary-container underline hover:opacity-80"
+                  className="text-secondary underline hover:opacity-80"
                 >
                   https://sanumittal946-eng.github.io/SomilPortfolio/
                 </a>.
@@ -296,7 +296,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
                 By email:{' '}
                 <a
                   href="mailto:somilmittal946@gmail.com"
-                  className="text-primary-container font-semibold underline hover:opacity-85"
+                  className="text-secondary font-semibold underline hover:opacity-85"
                 >
                   somilmittal946@gmail.com
                 </a>

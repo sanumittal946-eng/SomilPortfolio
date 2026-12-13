@@ -16,9 +16,7 @@ export function ThreeDScrollSection({
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
@@ -30,32 +28,32 @@ export function ThreeDScrollSection({
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 85,
-    damping: 25,
+    stiffness: 95,
+    damping: 26,
     restDelta: 0.001,
   });
 
-  // 3D Perspective Transformations: smooth on mobile, rich on desktop
-  const opacity = useTransform(smoothProgress, [0, 0.15, 0.85, 1], [0.4, 1, 1, 0.4]);
-  const scale = useTransform(smoothProgress, [0, 0.18, 0.82, 1], [0.97, 1, 1, 0.97]);
-  const rotateXDesktop = useTransform(smoothProgress, [0, 0.18, 0.82, 1], [3, 0, 0, -3]);
-  const yDesktop = useTransform(smoothProgress, [0, 0.18, 0.82, 1], [30, 0, 0, -30]);
-  const yMobile = useTransform(smoothProgress, [0, 0.15, 0.85, 1], [12, 0, 0, -12]);
+  // Rich 3D scroll-linked spatial depth on desktop, smooth lift on mobile
+  const opacity = useTransform(smoothProgress, [0, 0.14, 0.86, 1], [0.25, 1, 1, 0.35]);
+  const scaleDesktop = useTransform(smoothProgress, [0, 0.16, 0.84, 1], [0.94, 1, 1, 0.96]);
+  const yDesktop = useTransform(smoothProgress, [0, 0.16, 0.84, 1], [50, 0, 0, -40]);
+  const rotateXDesktop = useTransform(smoothProgress, [0, 0.16, 0.84, 1], [4, 0, 0, -3]);
+  const yMobile = useTransform(smoothProgress, [0, 0.14, 0.86, 1], [16, 0, 0, -14]);
 
   return (
-    <motion.section
+    <motion.div
       ref={sectionRef}
       id={id}
       style={{
         opacity,
-        scale: isMobile ? 1 : scale,
-        rotateX: isMobile ? 0 : rotateXDesktop,
+        scale: isMobile ? 1 : scaleDesktop,
         y: isMobile ? yMobile : yDesktop,
-        transformPerspective: isMobile ? undefined : 1200,
+        rotateX: isMobile ? 0 : rotateXDesktop,
+        transformPerspective: isMobile ? undefined : 1400,
       }}
-      className={`relative w-full overflow-hidden sm:overflow-visible ${className}`}
+      className={`relative w-full ${className}`}
     >
       {children}
-    </motion.section>
+    </motion.div>
   );
 }

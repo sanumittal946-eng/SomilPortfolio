@@ -1,311 +1,375 @@
-import { motion } from 'motion/react';
-import { useInView } from './useInView';
-import { ExternalLink, Github, ChevronLeft, ChevronRight, Layers } from 'lucide-react';
-import { useRef, useState, useCallback } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight, ExternalLink, Github, X, ArrowUpRight } from 'lucide-react';
 import codeConnectImg from '../../assets/code_connect.png';
 import faceRecImg from '../../assets/face_recognition.png';
 import laundryImg from '../../assets/laundry_system.png';
 import financeTrackerImg from '../../assets/finance_tracker.png';
 
+interface ProjectItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+  image: string;
+  demoUrl: string;
+  githubUrl: string;
+}
+
+const PROJECTS: ProjectItem[] = [
+  {
+    id: 'code-connect',
+    title: 'Code Connect',
+    subtitle: 'GDG Hackathon 1st Place',
+    description:
+      'Real-time collaborative coding & pod space platform featuring an AI Research Assistant, live pair-programming rooms, and coding challenges. Winner of 1st Place at GDG Hackathon.',
+    tags: ['React', 'Full-Stack', 'AI Assistant', 'Real-Time'],
+    image: codeConnectImg,
+    demoUrl: 'https://dev-pod-deploy.vercel.app/',
+    githubUrl: 'https://github.com/somil566/dev-pod-deploy-.git',
+  },
+  {
+    id: 'ai-finance',
+    title: 'AI Finance Advisor',
+    subtitle: 'Full-Stack SaaS Platform',
+    description:
+      'AI-powered personal finance SaaS tracking income, budgets, and wealth projections through interactive Chart.js dashboards, Supabase auth, PostgreSQL via Prisma ORM, and Stripe tiers.',
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Prisma', 'Stripe'],
+    image: financeTrackerImg,
+    demoUrl: 'https://finance-tracker-seven-iota.vercel.app/',
+    githubUrl: 'https://github.com/somil566/finance-tracker',
+  },
+  {
+    id: 'face-recognition',
+    title: 'Face Recognition Attendance',
+    subtitle: 'Computer Vision with OpenCV',
+    description:
+      'Automated biometric verification platform built with Python and OpenCV to identify individuals in real time and log timestamped attendance cleanly.',
+    tags: ['Python', 'OpenCV', 'Computer Vision', 'Biometrics'],
+    image: faceRecImg,
+    demoUrl: 'https://github.com/somil566/Face-recoztion-and-attend.git',
+    githubUrl: 'https://github.com/somil566/Face-recoztion-and-attend.git',
+  },
+  {
+    id: 'laundry-system',
+    title: 'Smart Laundry System',
+    subtitle: 'Database & Billing Software',
+    description:
+      'Relational SQL database management application engineered for commercial laundry tracking, customer order histories, and automated invoice billing.',
+    tags: ['Python', 'SQL', 'Database Design', 'Billing'],
+    image: laundryImg,
+    demoUrl: 'https://github.com/somil566/smart-laundry-system.git',
+    githubUrl: 'https://github.com/somil566/smart-laundry-system.git',
+  },
+];
+
 export function Projects() {
-  const [ref, isInView] = useInView({ threshold: 0.1 });
   const [activeIndex, setActiveIndex] = useState(0);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const isDragging = useRef(false);
-  const startX = useRef(0);
-  const scrollLeft = useRef(0);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  const projects = [
-    {
-      title: 'Code Connect (GDG Hackathon 1st Place)',
-      description: 'A full-stack developer platform featuring real-time code sharing (Code Space), collaboration spaces (Pod Space), an AI Research Assistant, and gamified coding challenges with leaderboards. Secured 1st position at the GDG Hackathon.',
-      tags: ['React', 'Full-Stack', 'AI Assistant', 'Real-Time'],
-      image: codeConnectImg,
-      threeDImage: codeConnectImg,
-      aiFeature: 'AI Research Assistant & Real-Time Sync',
-      badge: '🏆 1st Place GDG Hackathon',
-      badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:bg-primary-container/15 dark:text-primary-container border-emerald-500/30 dark:border-primary-container/30',
-      hoverColor: 'hover:border-emerald-500/40 dark:hover:border-primary-container/40',
-      demoUrl: 'https://dev-pod-deploy.vercel.app/',
-      githubUrl: 'https://github.com/somil566/dev-pod-deploy-.git',
-    },
-    {
-      title: 'Face Recognition Attendance System',
-      description: 'An automated computer vision attendance system utilizing OpenCV and face recognition algorithms to identify individuals in real time and log attendance with timestamps.',
-      tags: ['Python', 'OpenCV', 'Computer Vision', 'AI'],
-      image: faceRecImg,
-      threeDImage: faceRecImg,
-      aiFeature: 'OpenCV Biometrics & Live Verification',
-      badge: '👁️ Computer Vision & AI',
-      badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:bg-tertiary-fixed-dim/15 dark:text-tertiary-fixed-dim border-cyan-500/30 dark:border-tertiary-fixed-dim/30',
-      hoverColor: 'hover:border-cyan-500/40 dark:hover:border-tertiary-fixed-dim/40',
-      demoUrl: 'https://github.com/somil566',
-      githubUrl: 'https://github.com/somil566/Face-recoztion-and-attend.git',
-    },
-    {
-      title: 'Laundry Management System Software',
-      description: 'Desktop and web database management software designed for laundry operations, including order tracking, customer record management, and automated invoice billing.',
-      tags: ['Python', 'SQL', 'Database', 'Management System'],
-      image: laundryImg,
-      threeDImage: laundryImg,
-      aiFeature: 'Relational Database & Workflow Engine',
-      badge: '📊 Database & Billing System',
-      badgeColor: 'bg-indigo-500/10 text-indigo-600 dark:bg-indigo-400/15 dark:text-indigo-300 border-indigo-500/30 dark:border-indigo-400/30',
-      hoverColor: 'hover:border-indigo-500/40 dark:hover:border-indigo-400/40',
-      demoUrl: 'https://github.com/somil566',
-      githubUrl: 'https://github.com/somil566/smart-laundry-system.git',
-    },
-    {
-      title: 'AI Finance Advisor — SaaS Platform',
-      description: 'A full-stack AI-powered personal finance SaaS platform. Enables users to track income, expenses, and budgets in real time, visualize wealth growth through interactive Chart.js dashboards, and receive intelligent financial insights. Built with Supabase authentication, PostgreSQL via Prisma ORM, multi-currency support, and Stripe-powered subscription tiers (Free & Pro).',
-      tags: ['Next.js', 'TypeScript', 'Supabase', 'Prisma', 'PostgreSQL', 'Chart.js', 'Stripe'],
-      image: financeTrackerImg,
-      threeDImage: financeTrackerImg,
-      aiFeature: 'AI Financial Forecasting & Analytics',
-      badge: '⚡ Full-Stack SaaS & Stripe',
-      badgeColor: 'bg-pink-500/10 text-pink-600 dark:bg-secondary-container/15 dark:text-secondary-container border-pink-500/30 dark:border-secondary-container/30',
-      hoverColor: 'hover:border-pink-500/40 dark:hover:border-secondary-container/40',
-      demoUrl: 'https://finance-tracker-seven-iota.vercel.app/',
-      githubUrl: 'https://github.com/somil566/finance-tracker',
-    },
-  ];
+  const prevIndex = (activeIndex - 1 + PROJECTS.length) % PROJECTS.length;
+  const nextIndex = (activeIndex + 1) % PROJECTS.length;
 
-  const getStep = useCallback(() => {
-    const el = scrollRef.current;
-    if (!el) return 380 + 24;
-    const firstCard = el.querySelector<HTMLElement>('.project-card');
-    if (firstCard) {
-      return firstCard.offsetWidth + 20;
-    }
-    return Math.min(window.innerWidth * 0.86, 380) + 20;
-  }, []);
+  const activeProject = PROJECTS[activeIndex];
+  const leftProject = PROJECTS[prevIndex];
+  const rightProject = PROJECTS[nextIndex];
 
-  const scrollToIndex = useCallback((index: number) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const clamped = Math.max(0, Math.min(index, projects.length - 1));
-    setActiveIndex(clamped);
-    const step = getStep();
-    el.scrollTo({ left: clamped * step, behavior: 'smooth' });
-  }, [projects.length, getStep]);
-
-  const handlePrev = () => scrollToIndex(activeIndex - 1);
-  const handleNext = () => scrollToIndex(activeIndex + 1);
-
-  /* Drag-to-scroll */
-  const onMouseDown = (e: React.MouseEvent) => {
-    isDragging.current = true;
-    startX.current = e.pageX - (scrollRef.current?.offsetLeft ?? 0);
-    scrollLeft.current = scrollRef.current?.scrollLeft ?? 0;
-  };
-  const onMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging.current || !scrollRef.current) return;
-    e.preventDefault();
-    const x = e.pageX - scrollRef.current.offsetLeft;
-    scrollRef.current.scrollLeft = scrollLeft.current - (x - startX.current);
-  };
-  const onMouseUp = () => {
-    if (!isDragging.current || !scrollRef.current) return;
-    isDragging.current = false;
-    const step = getStep();
-    const newIndex = Math.round(scrollRef.current.scrollLeft / step);
-    setActiveIndex(Math.max(0, Math.min(newIndex, projects.length - 1)));
-  };
-
-  /* Sync dot indicator while native-scrolling */
-  const onScroll = () => {
-    if (isDragging.current || !scrollRef.current) return;
-    const step = getStep();
-    const newIndex = Math.round(scrollRef.current.scrollLeft / step);
-    setActiveIndex(Math.max(0, Math.min(newIndex, projects.length - 1)));
-  };
+  const handlePrev = () => setActiveIndex(prevIndex);
+  const handleNext = () => setActiveIndex(nextIndex);
 
   return (
-    <section id="projects" ref={ref} className="min-h-screen flex items-center justify-center py-14 sm:py-24 px-4 sm:px-6 overflow-hidden circuit-bg relative z-10">
-      
-      {/* Visual background element */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-container/5 rounded-full blur-[140px] pointer-events-none -z-10" />
+    <section id="projects" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        {/* Giant Condensed Heading + Top Editorial Note */}
+        <div className="grid md:grid-cols-12 gap-6 items-end mb-12 sm:mb-16">
+          <div className="md:col-span-7">
+            <motion.h2
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55 }}
+              className="font-display text-5xl sm:text-7xl lg:text-[5.5rem] font-extrabold uppercase tracking-[-0.02em] leading-[0.88] text-foreground"
+            >
+              FEATURED WORK
+            </motion.h2>
+          </div>
+          <div className="md:col-span-5">
+            <p className="font-body text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm md:ml-auto">
+              I specialize in turning complex AI models and software concepts into fast,
+              user-friendly products that deliver real-world impact.
+            </p>
+          </div>
+        </div>
 
-      <div className="max-w-7xl w-full">
+        {/* 3-Card Asymmetric Depth Showcase Stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          {/* Left Side Column: Recessed Small Card + Prev Arrow */}
+          <div className="hidden lg:flex lg:col-span-3 flex-col items-start gap-5">
+            <motion.div
+              key={leftProject.id}
+              initial={{ opacity: 0, x: -24, scale: 0.94 }}
+              animate={{ opacity: 0.85, x: 0, scale: 1 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              onClick={handlePrev}
+              className="w-full aspect-square rounded-2xl overflow-hidden bg-card border border-border depth-shadow-sm cursor-pointer group hover:opacity-100 transition-opacity"
+            >
+              <img
+                src={leftProject.image}
+                alt={leftProject.title}
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+            </motion.div>
 
-        {/* Heading Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16 relative"
-        >
-          <h2 className="mb-4 font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-3d-metallic tracking-tight" style={{ fontWeight: 800 }}>
-            Featured Projects
-          </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-emerald-500 to-indigo-500 dark:from-primary-container dark:to-secondary-container mx-auto mb-5 rounded-full shadow-[0_0_15px_rgba(195,244,0,0.5)]" />
-          <p className="text-sm sm:text-base md:text-lg text-on-surface-variant max-w-2xl mx-auto font-body leading-relaxed px-2">
-            Real-world AI systems, computer vision architectures, and modern full-stack web applications.
-          </p>
-        </motion.div>
+            <div className="flex items-center justify-between w-full">
+              <span className="font-mono text-xs text-muted-foreground font-medium">
+                Project {activeIndex + 1} of {PROJECTS.length}
+              </span>
 
-        {/* Carousel wrapper with 3D perspective */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="relative perspective-[1500px]"
-        >
-          {/* Left/Right fade overlays */}
-          <div
-            className="pointer-events-none absolute left-0 top-0 h-full w-16 sm:w-24 z-10 hidden md:block"
-            style={{ background: 'linear-gradient(to right, var(--background), transparent)' }}
-          />
-          <div
-            className="pointer-events-none absolute right-0 top-0 h-full w-16 sm:w-24 z-10 hidden md:block"
-            style={{ background: 'linear-gradient(to left, var(--background), transparent)' }}
-          />
-
-          {/* Scrollable track */}
-          <div
-            ref={scrollRef}
-            onMouseDown={onMouseDown}
-            onMouseMove={onMouseMove}
-            onMouseUp={onMouseUp}
-            onMouseLeave={onMouseUp}
-            onScroll={onScroll}
-            className="flex gap-4 sm:gap-8 overflow-x-auto pb-8 hide-scrollbar px-3 sm:px-12"
-            style={{
-              scrollbarWidth: 'none',
-              msOverflowStyle: 'none',
-              cursor: isDragging.current ? 'grabbing' : 'grab',
-              scrollSnapType: 'x mandatory',
-            }}
-          >
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, y: 40 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.15 + index * 0.1 }}
-                className={`project-card w-[86vw] sm:w-[380px] max-w-[380px] rounded-3xl p-5 sm:p-6 relative group flex-shrink-0 bg-surface-dim border border-border dark:border-glass-white/20 transition-all duration-300 ${project.hoverColor} shadow-md hover:shadow-2xl hover:-translate-y-1.5`}
-                style={{
-                  scrollSnapAlign: 'start',
-                }}
+              <motion.button
+                onClick={handlePrev}
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
+                aria-label="Previous project"
+                className="w-11 h-11 rounded-full bg-card border border-border hover:bg-secondary hover:text-white hover:border-secondary text-foreground flex items-center justify-center depth-shadow-sm transition-colors cursor-pointer"
               >
-                {/* Visual Screenshot Display */}
-                <div className="h-56 w-full rounded-2xl mb-5 relative overflow-hidden border border-border dark:border-glass-white/10 shadow-sm bg-slate-950 group/img">
-                  <img
-                    src={project.threeDImage}
-                    alt={project.title}
-                    draggable={false}
-                    className="w-full h-full object-cover object-top group-hover/img:scale-105 transition-all duration-700 select-none"
+                <ArrowLeft size={16} />
+              </motion.button>
+            </div>
+          </div>
+
+          {/* Center Stage: Active Deep Elevated Featured Frame */}
+          <div className="lg:col-span-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeProject.id}
+                initial={{ opacity: 0, scale: 0.95, y: 16 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: -12 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-3xl bg-card border border-border depth-shadow-lg overflow-hidden group"
+              >
+                {/* Framed Screenshot */}
+                <div
+                  onClick={() => setSelectedProject(activeProject)}
+                  className="relative aspect-[16/10.5] w-full overflow-hidden bg-muted cursor-pointer"
+                >
+                  <motion.img
+                    initial={{ clipPath: 'inset(0 0 18% 0)' }}
+                    animate={{ clipPath: 'inset(0 0 0% 0)' }}
+                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                    src={activeProject.image}
+                    alt={activeProject.title}
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
                   />
-                  <div className="absolute top-3 left-3">
-                    <span className={`${project.badgeColor} border px-3 py-1 rounded-lg font-headline text-xs font-semibold shadow-sm backdrop-blur-md`}>
-                      {project.badge}
+
+                  <div className="absolute bottom-4 right-4">
+                    <span className="w-9 h-9 rounded-full bg-secondary text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                      <ArrowUpRight size={15} />
                     </span>
                   </div>
                 </div>
 
-                {/* Module Description */}
-                <div className="flex flex-col min-h-[220px]">
-                  <h3 className="font-headline text-xl text-on-surface mb-2 flex items-center gap-2 group-hover:text-emerald-500 dark:group-hover:text-primary-container transition-colors font-bold">
-                    <Layers size={18} className="text-emerald-500 dark:text-primary-container flex-shrink-0" />
-                    <span>{project.title}</span>
-                  </h3>
-                  
-                  <p className="font-body text-sm text-on-surface-variant mb-6 flex-grow leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  {/* Tech Stack Tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="bg-slate-100 dark:bg-surface-container text-slate-800 dark:text-on-surface font-mono text-[10px] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-glass-white/10 font-medium"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                {/* Card Footer Details */}
+                <div className="p-6 sm:p-7">
+                  <div className="mb-2">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary mb-1">
+                      {activeProject.subtitle}
+                    </p>
+                    <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-foreground">
+                      {activeProject.title}
+                    </h3>
                   </div>
 
-                  {/* Buttons */}
-                  <div className="flex gap-3 mt-auto">
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-container hover:opacity-90 transition-all flex items-center justify-center gap-1.5 font-headline font-semibold text-xs shadow-md cursor-pointer"
-                    >
-                      <ExternalLink size={13} />
-                      Live Demo
-                    </a>
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 px-4 py-2.5 bg-surface-dim border border-border dark:border-glass-white/20 text-on-surface hover:border-primary-container rounded-xl transition-all flex items-center justify-center gap-1.5 font-headline font-semibold text-xs shadow-sm hover:shadow-md cursor-pointer"
-                    >
-                      <Github size={13} />
-                      Source
-                    </a>
+                  <p className="font-body text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
+                    {activeProject.description}
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border">
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeProject.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-0.5 rounded-full bg-muted text-foreground/80 font-mono text-[10px]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={activeProject.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 rounded-lg bg-[#121212] hover:bg-secondary text-white text-xs font-headline font-semibold transition-colors inline-flex items-center gap-1.5"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink size={12} />
+                      </a>
+                      <a
+                        href={activeProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2 rounded-lg bg-card border border-border hover:border-foreground/40 text-foreground transition-colors"
+                        aria-label="Source code"
+                      >
+                        <Github size={15} />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </motion.div>
-            ))}
+            </AnimatePresence>
           </div>
-        </motion.div>
 
-        {/* Carousel controls */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="flex items-center justify-center gap-6 mt-8"
-        >
-          <button
-            onClick={handlePrev}
-            disabled={activeIndex === 0}
-            aria-label="Previous project"
-            className="w-12 h-12 rounded-full border border-border dark:border-glass-white/20 flex items-center justify-center transition-all bg-surface-dim text-on-surface hover:border-primary-container cursor-pointer disabled:opacity-30 shadow-md"
-          >
-            <ChevronLeft size={22} />
-          </button>
+          {/* Right Side Column: Recessed Small Card + Next Arrow */}
+          <div className="hidden lg:flex lg:col-span-3 flex-col items-end gap-5">
+            <motion.div
+              key={rightProject.id}
+              initial={{ opacity: 0, x: 24, scale: 0.94 }}
+              animate={{ opacity: 0.85, x: 0, scale: 1 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              onClick={handleNext}
+              className="w-full aspect-square rounded-2xl overflow-hidden bg-card border border-border depth-shadow-sm cursor-pointer group hover:opacity-100 transition-opacity"
+            >
+              <img
+                src={rightProject.image}
+                alt={rightProject.title}
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+            </motion.div>
 
-          {/* Dot Indicators */}
-          <div className="flex gap-2 items-center">
-            {projects.map((_, i) => (
+            <div className="flex items-center justify-between w-full">
+              <motion.button
+                onClick={handleNext}
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
+                aria-label="Next project"
+                className="w-11 h-11 rounded-full bg-[#121212] hover:bg-secondary text-white flex items-center justify-center depth-shadow-sm transition-colors cursor-pointer"
+              >
+                <ArrowRight size={16} />
+              </motion.button>
+
+              <span className="font-mono text-[11px] text-muted-foreground">
+                Next: {rightProject.title}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile / Tablet Navigation Controls */}
+        <div className="flex lg:hidden items-center justify-between mt-6">
+          <span className="font-mono text-xs text-muted-foreground font-medium">
+            {activeIndex + 1} of {PROJECTS.length}
+          </span>
+
+          <div className="flex items-center gap-2">
+            {PROJECTS.map((p, i) => (
               <button
-                key={i}
-                onClick={() => scrollToIndex(i)}
-                aria-label={`Go to project ${i + 1}`}
-                className="transition-all rounded-full h-2 cursor-pointer"
-                style={{
-                  width: i === activeIndex ? '28px' : '8px',
-                  backgroundColor: i === activeIndex ? 'var(--primary-container)' : 'var(--border)',
-                }}
+                key={p.id}
+                onClick={() => setActiveIndex(i)}
+                aria-label={`Select ${p.title}`}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  i === activeIndex ? 'w-7 bg-secondary' : 'w-2 bg-border'
+                }`}
               />
             ))}
           </div>
 
-          <button
-            onClick={handleNext}
-            disabled={activeIndex === projects.length - 1}
-            aria-label="Next project"
-            className="w-12 h-12 rounded-full border border-border dark:border-glass-white/20 flex items-center justify-center transition-all bg-surface-dim text-on-surface hover:border-primary-container cursor-pointer disabled:opacity-30 shadow-md"
-          >
-            <ChevronRight size={22} />
-          </button>
-        </motion.div>
-
-        {/* Helper prompt */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="text-center mt-4 text-on-surface-variant text-xs font-body"
-        >
-          Drag horizontally or use arrow buttons to explore projects
-        </motion.p>
-
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handlePrev}
+              aria-label="Previous project"
+              className="w-10 h-10 rounded-full bg-card border border-border hover:bg-secondary hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ArrowLeft size={15} />
+            </button>
+            <button
+              onClick={handleNext}
+              aria-label="Next project"
+              className="w-10 h-10 rounded-full bg-[#121212] hover:bg-secondary text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ArrowRight size={15} />
+            </button>
+          </div>
+        </div>
       </div>
+
+      {/* Detailed Lightbox Frame Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-card border border-border rounded-3xl max-w-4xl w-full overflow-hidden depth-shadow-lg"
+            >
+              <div className="px-5 py-3.5 border-b border-border bg-muted/50 flex items-center justify-between">
+                <div>
+                  <span className="font-display text-lg font-extrabold uppercase tracking-wide text-foreground">
+                    {selectedProject.title}
+                  </span>
+                  <span className="ml-3 text-xs font-mono text-secondary font-semibold">
+                    {selectedProject.subtitle}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="p-1.5 rounded-full bg-card border border-border text-muted-foreground hover:text-foreground cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <div className="p-4 sm:p-7 bg-muted/40">
+                <div className="rounded-2xl overflow-hidden border border-border bg-white dark:bg-zinc-900 shadow-lg">
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    className="w-full max-h-[55vh] object-contain mx-auto"
+                  />
+                </div>
+              </div>
+
+              <div className="p-5 sm:p-6 bg-card border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                  {selectedProject.description}
+                </p>
+                <div className="flex items-center gap-2.5 flex-shrink-0">
+                  <a
+                    href={selectedProject.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 rounded-lg bg-[#121212] hover:bg-secondary text-white text-xs font-headline font-semibold flex items-center gap-1.5 transition-colors"
+                  >
+                    <ExternalLink size={13} />
+                    <span>Live Demo</span>
+                  </a>
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 rounded-lg bg-card border border-border text-foreground text-xs font-headline font-semibold flex items-center gap-1.5 hover:border-foreground/40"
+                  >
+                    <Github size={13} />
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

@@ -6,7 +6,7 @@ This document serves as the persistent source of truth, technical spec, and prog
 
 ## 🌌 Project Overview
 - **Owner / Profile:** Somil Mittal — BCA (AI & ML) Student, AI/ML developer, and tech enthusiast based in Jaipur, India.
-- **Theme Concept:** "Neural Engine Activated" — A premium, high-fidelity, interactive 3D/cyberpunk portfolio with dark-mode optimizations, glowing glassmorphism elements, neon color schemes, and micro-interactions.
+- **Theme Concept:** Modern Minimal Studio & Creative Work Frames — A light-first, editorial architectural portfolio (`#FAF9F6` warm alabaster studio ground, `#FFFFFF` crisp paper surfaces, cobalt `#2563EB` and emerald `#059669` refined accents) structured around interactive Creative Work Frames and asymmetric Bento grids.
 - **Workspace Root:** [Create Personal Portfolio Website](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website)
 
 ---
@@ -22,11 +22,10 @@ The project is built using a modern, performant, and visual-first web stack:
 
 ### 2. Styling & Layout
 - **CSS Engine:** Tailwind CSS v4 (using `@tailwindcss/vite` integration)
-- **Theme Definition:** [src/styles/theme.css](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/styles/theme.css) containing:
-  - Custom Tailwind v4 `@theme inline` mappings.
-  - Dark-mode custom variant configuration (`@custom-variant dark (&:is(.dark *))`).
-  - HSL and hex system design tokens (Deep Void background, Electric Purple glows, and Neon Green/Lime accents).
-  - Modern fonts setup (Headline: *Sora*, Body: *Plus Jakarta Sans*, Labels/Caps: *Space Grotesk*).
+- **Unified Stylesheet:** [src/styles/index.css](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/styles/index.css) (merged from `fonts.css`, `tailwind.css`, and `theme.css`) containing:
+  - Editorial Google Fonts import (*Barlow Condensed*, *Plus Jakarta Sans*, *Inter*, *JetBrains Mono*).
+  - Custom Tailwind v4 `@theme inline` mappings and `@custom-variant dark (&:is(.dark *))`.
+  - Light-first semantic tokens (`--background: #f4f4f1`, `--card: #ffffff`, `--secondary: #ff4d00`, `--border: #dfdfd8`).
 
 ### 3. Animation & Interactions
 - **Framing & Transitions:** `motion` (Framer Motion v12, using `motion/react`)
@@ -60,9 +59,6 @@ graph TD
   components --> AiCopilot[AiAssistant.tsx]
   components --> Others[About.tsx, Skills.tsx, Education.tsx, Footer.tsx, Header.tsx]
   
-  styles --> themeCSS[theme.css]
-  styles --> tailwindCSS[tailwind.css]
-  styles --> fontCSS[fonts.css]
   styles --> indexCSS[index.css]
 ```
 
@@ -82,82 +78,50 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 
 | Token Name | HEX Code / Value | CSS Variable | Visual Application |
 | :--- | :--- | :--- | :--- |
-| **Deep Void** | `#020617` | `--deep-void` | Core website background (Dark mode) |
-| **Electric Purple** | `#8B5CF6` | `--electric-purple` | Glows, ambient lights, highlights |
-| **Primary Container** | `#c3f400` | `--primary-container` | Neon lime/green highlights & primary action buttons |
-| **Secondary Container** | `#ff4a8d` | `--secondary-container` | Neon pink/magenta badges & highlights |
-| **Tertiary Fixed Dim**| `#00daf3` | `--tertiary-fixed-dim` | Neon cyan badges & interactive accents |
-| **Surface Dim** | `#0b1326` | `--surface-dim` | Card container background (Dark mode) |
-| **Glass White** | `rgba(255,255,255, 0.1)` | `--glass-white` | Glassmorphism borders and overlay panels |
+| **Editorial Off-White** | `#f4f4f1` | `--background` | Core website background with subtle architectural facets |
+| **Paper White** | `#ffffff` | `--card` / `--surface-dim` | Project cards, portrait layers, and form containers |
+| **Obsidian Charcoal** | `#121212` / `#141414` | `--primary` / `--popover` | Condensed display headlines, floating popover menu & primary CTAs |
+| **International Orange** | `#ff4d00` | `--secondary` / `--secondary-container` | Top scroll progress bar, sweep hover banners, arrows & cursor accents |
+| **Muted Stone** | `#eaeae5` | `--muted` / `--surface-container` | Tag chips, logo icons, and subtle card dividers |
+| **Hairline Border** | `#dfdfd8` | `--border` | Architectural borders and Figma-style corner handle boxes |
 
 ---
 
 ## 🧩 Detailed Component Analysis
 
 ### 1. Main Wrapper & Global Controls
-- **[App.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/App.tsx):** Assemblies all sections (Hero, About, Skills, Projects, Education, Certificates, Contact, Footer) inside a relative container. Renders the `<ThreeDBackground />` fixed behind everything and mounts the Sonner `<Toaster />` for global message notifications.
+- **[App.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/App.tsx):** Assembles the kinetic editorial flow (`Hero` -> `Projects` -> `Skills` -> `Education` -> `Certificates` -> `About` -> `Contact` -> `Footer`) with `<ThreeDBackground />`, Sonner `<Toaster />`, and `<AiAssistant />`.
+- **[ThreeDScrollSection.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/ThreeDScrollSection.tsx):** Scroll-linked 3D spatial depth (`useScroll` + `useSpring` driving scale, vertical drift, and subtle perspective `rotateX`).
 
-### 2. Interactive Background
-- **[ThreeDBackground.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/ThreeDBackground.tsx):** Uses HTML5 Canvas context (`2d`) for a magnetic dot-grid system:
-  - Draws a dense spacing grid representing neural synapses.
-  - Distorts grid coordinates in real-time based on mouse positioning (applies repulsion/attraction fields).
-  - Renders glowing shooting stars crossing the canvas at timed intervals.
-  - Dynamically updates color values based on current active CSS variables (dark vs. light theme colors).
+### 2. Deep Scroll-Parallax Background & Progress Bar
+- **[ThreeDBackground.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/ThreeDBackground.tsx):** Multi-speed scroll-parallax geometric facets paired with a top-edge hairline International Orange `#ff4d00` scroll progress bar (`scaleX` linked to `scrollYProgress`).
 
-### 3. Header & Navigation
+### 3. Minimal Header & Floating Obsidian Popover Menu
 - **[Header.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Header.tsx):** 
-  - Sticky glassmorphism header with active link highlighting using scroll detection.
-  - Features the brand logo "Somil Mittal" styled with neon drop shadow gradients.
-  - Implements theme toggle (defaults to dark mode, saves state to `localStorage`, and updates `document.documentElement` `.dark` class).
-  - Mobile responsive dashboard drawer navigation menu with active hover indicators.
+  - Minimal top bar with `SM · SOMIL.DEV` monogram pill and circular two-line hamburger button.
+  - Clicking the menu button opens a dark obsidian popover (`#141414`) with sliding `#ff4d00` orange hover pill rows, circular `↗` arrow indicators, and contact links.
 
-### 4. Hero Section & Interactive 3D Model Composition
+### 4. Hero Section & Layered Depth Portrait
 - **[Hero.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Hero.tsx) & [Hero3DModel.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Hero3DModel.tsx):**
-  - Clean, realistic headline: *"Hi, I'm Somil Mittal"* with subtext *"AI & Machine Learning Developer · Poornima University"*.
-  - Restored the **Original 3D Model Composition** upgraded with interactive physics:
-    - **Central 3D Holographic Brain:** Floating neural brain model with circuit network, floating physics (`float-animation`), and interactive mouse-tracking 3D parallax depth.
-    - **Floating Code Panel (Top Left):** 3D-angled glass panel displaying real Python neural architecture code (`optimize_neural_path()`), colorful window dots, and multi-layer depth offset (`translateZ(80px)`).
-    - **Floating Data Wave Panel (Bottom Right):** 3D-angled glass panel displaying holographic real-time telemetry wave charts.
-    - **3D Developer Avatar (Bottom Left):** 3D vinyl developer with VR goggles floating in the foreground.
-    - **Ambient Lighting:** Dual-layer purple and lime ambient glow fields pulsing softly behind the 3D scene.
-  - Handles resume PDF download, redirection to projects, and contact forms.
-  - Connects social links to GitHub and LinkedIn.
+  - Giant `Barlow Condensed` uppercase lockup (`SOMIL [SM] MITTAL`) with staggered split-letter masked rise animations and floating dark `[SM]` badge.
+  - Left column: Clean floating transparent cutout portrait (`profile_cutout.png` generated from `image.jpg`) inside [Hero3DModel.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Hero3DModel.tsx) with no rectangular border, no overlay tag, and no 3D cursor tilt — hovering flat over tilted pale geometric squares with the SVG International Orange vermilion duotone filter (`#ff4d00`) and bottom-to-top paint-wipe reveal animation (Hero section only; `Education.tsx` uses the clean natural `profile_cutout.png`).
+  - Right column: Concise bio, action buttons, and a Figma-style 4-corner selection bounding box running a looping typewriter code block (`while (alive) { think(); build(); ship(); repeat(); }`) with a blinking orange cursor.
 
-### 5. Skills
-- **[Skills.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Skills.tsx):**
-  - Integrated authentic official vector logos from **[TechLogos.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/TechLogos.tsx)** replacing generic Lucide outline icons.
-  - Technical skills (Python, C Language, HTML/CSS/JS, AI & Machine Learning, Computer Vision & OpenCV, Full-Stack Architecture) render official high-fidelity brand SVGs alongside animated progress bars.
-  - Tools & Technologies (VS Code, Git & GitHub, Flutter, OpenCV / PyTorch, Figma, Canva) render official brand emblems within neutral, high-contrast surface containers with interactive hover scale micro-interactions.
-  - Neutral badge styling ensures vibrant brand colors (Python blue/yellow, C blue, React cyan, Figma 5-color, Git orange) look crisp and punchy in both Light Mode and Dark Mode.
-
-### 6. Projects Showcase
+### 5. Featured Work Depth Carousel (`Projects.tsx`)
 - **[Projects.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Projects.tsx):**
-  - Titled **"Featured Projects"** (renamed from "Mechanical Modules" with realistic, human-centered subtitle).
-  - Modern horizontal carousel rendering high-fidelity project displays with crisp local screenshot assets (`code_connect.png`, `face_recognition.png`, `laundry_system.png`, `finance_tracker.png`).
-  - Removed robotic/sci-fi elements (`STREAM_ACTIVE`, `STATUS: ACTIVE`, `STATUS: SYNCED`, hardware screws, `PROJECT_01`, and 15° isometric rotation skew).
-  - Clean preview frames with realistic badges (`🏆 1st Place GDG Hackathon`, `👁️ Computer Vision & AI`, `📊 Database & Billing System`, `⚡ Full-Stack SaaS & Stripe`).
-  - 100% visible in both light mode and dark mode with high-contrast text, visible borders, and responsive action buttons (`Live Demo`, `Source`).
-  - Projects listed:
-    1. *Code Connect* (GDG Hackathon 1st Place) — Collaboration platform.
-    2. *Face Recognition Attendance System* — OpenCV biometric face validation.
-    3. *Laundry Management System Software* — Database order and billing manager.
-    4. *AI Finance Advisor SaaS Platform* — Financial advisor dashboard.
+  - Giant `FEATURED WORK` headline with `Project X of 4` counter and circular `←` / `→` arrows.
+  - 3-card asymmetric depth-scaled showcase stage elevating the active center project frame (*Code Connect*, *AI Finance Advisor*, *Face Recognition Attendance*, *Smart Laundry System*) with organic clip wipe and click-to-inspect lightbox modal.
 
-### 7. Education & Experience
-- **[Education.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Education.tsx):**
-  - Titled **"Education & Experience"**.
-  - Vertical chronological timeline displaying education milestones and work experience cards.
-  - Dynamically distinguishes between work (using the `Briefcase` icon) and education (using the `GraduationCap` icon).
-  - Highlights:
-    1. *Web Development Intern* at Codveda Technologies (May 2026 - June 2026).
-    2. *Bachelor of Computer Application (AI & ML)* at Poornima University (Aug. 2025 - Present).
-    3. *Student Chapter Member* at Association for Computing Machinery (ACM) (Jan. 2026 - Present).
+### 6. Solutions, Experience & Orange-Sweep Social Links
+- **[Skills.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Skills.tsx):** `AI & WEB DEVELOPMENT SOLUTIONS` 3-column capability pillars (*AI & Computer Vision*, *Full-Stack Engineering*, *Web Core & Systems*) plus a Software & Tools ecosystem strip powered by official SVG icon files stored in `src/assets/icons/` and mapped via **[TechLogos.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/TechLogos.tsx)** (Python, OpenCV, PyTorch, TensorFlow, React, Next.js, TypeScript, PostgreSQL, MySQL, HTML5, CSS3, JavaScript, Tailwind CSS, C, Flutter, VS Code, Git, GitHub, Vite, Figma, Canva, Vercel, ACM). Zero arbitrary percentage bars or numeric index prefixes.
+- **[Education.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Education.tsx):** `MY EXPERIENCE` overlapping layered portrait and animated rolling odometer counters (`4 FEATURED PROJECTS`, `13 CREDLY BADGES`) inside clean minimal cards alongside the chronological ledger.
+- **[About.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/About.tsx):** Editorial profile grid plus full-width `I'M OPEN TO AI & FREELANCE WORK` rows (`GITHUB`, `LINKEDIN`, `CREDENTIALS`, `EMAIL ME`) with sliding `#ff4d00` orange hover-sweep banners.
 
 ### 8. Certificates & Badges
 - **[Certificates.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Certificates.tsx):**
-  - Renders PDF and image credential certificates (Gemini Certified Student, The Science of Happiness and Well-being by NPTEL — IIT, Enhancing Soft Skills and Personality by NPTEL — IIT, Python DSA Completion by Unstop, 1st Place — Let's Hack It Hackathon by GDG, and Web Development Internship by Codveda Technologies).
+  - Renders PDF and image credential certificates (Gemini Certified Student, 1st Place — Let's Hack It Hackathon by GDG, Web Development Internship by Codveda Technologies, Moonlight Meets Saturn Stargazing Event by Ozone Space in association with ISRO, Python DSA Completion by Unstop, Enhancing Soft Skills and Personality by NPTEL — IIT Roorkee, and The Science of Happiness and Well-being by NPTEL — IIT Kharagpur).
   - Integrates an interactive overlay preview Modal to display both PDF documents (via iframe) and image files (via img) directly in-app, alongside split buttons supporting both instant visual previewing and external tab redirection.
-  - Dynamically embeds and renders 8 verified Credly digital badges using the external script loader helper:
+  - Dynamically embeds and renders 13 verified Credly digital badges using the external script loader helper:
     - Badges embed URL: `//cdn.credly.com/assets/utilities/embed.js`.
     - Script mounts on component load and compiles badges based on individual Credly IDs.
 
@@ -196,7 +160,7 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 - **[public/privacy.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/privacy.html):**
   - Dedicated standalone static Privacy Policy document copied to `dist/privacy.html` for direct external linking on GitHub Pages (`https://sanumittal946-eng.github.io/SomilPortfolio/privacy.html`).
 - **[Footer.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Footer.tsx):**
-  - Added an accessible "Privacy Policy" button link in the footer's bottom bar.
+  - Full 4-column structured editorial footer featuring Somil's `[SM]` monogram brand summary & social links, section navigation, core focus list, live availability & CV download card, Privacy Policy modal/route trigger, and Back to Top button.
 
 ---
 
@@ -232,7 +196,7 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 - **SEO & AEO Optimizations:** Formulated `sitemap.xml`, `robots.txt`, custom favicons, and verified Google site owner search credentials. Added a high-fidelity website title, OpenGraph tags, Twitter Card tags, and structured JSON-LD schema markup (`@type: Person`) detailing Somil's job title, skills, education, and credentials for Answer Engine compatibility.
 - **Footer Structure & Style Reversion:** Restored the clean 3-column footer layout (Brand, Quick Links, Availability Status) and the bottom copyright bar, styled in high-fidelity glassmorphism with metallic/tech details, custom neon icons, and hardware screws.
 - **Global Visual Redesign & Profile Update:** Upgraded Header, About profile frame (now utilizing Somil's custom profile photo `image.jpg`), Skills progress bars, Education timeline components, and Contact form inputs/buttons to adhere to a premium cyberpunk/3D neon aesthetic with responsive glass container components.
-- **Brand Logo Integration:** Embedded the custom monogram "SM" logo image (`logo.png`) inside the sticky glassmorphism header, the footer brand info card, and configured it as the browser's high-fidelity tab favicon.
+- **Brand Logo Integration:** Embedded Somil's official amber-gold squircle `SM` emblem (`src/assets/logo.png`, featuring `#ffb703` squircle, `#0e1526` `SM` monogram, and `#f4f1ea` top-right dot) with `Somil Mittal — AI/ML Engineer & Developer` across [Header.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Header.tsx), [Hero.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Hero.tsx), [Contact.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Contact.tsx), [Footer.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Footer.tsx), [PrivacyPolicy.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/PrivacyPolicy.tsx), and the browser tab favicon ([index.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/index.html)).
 - **Interactive 3D Holographic Model Restoration & Parallax Physics:** Restored the original 3D model composition to the Hero section via [Hero3DModel.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Hero3DModel.tsx), upgraded with dynamic 3D mouse parallax tracking, floating 3D neural brain with circuits, floating code panel (`neural_core.py`), floating data wave chart, and developer avatar.
 - **Hero Section Polish & Status Pill Removal:** Removed the artificial floating pill badge (`● AI & MACHINE LEARNING DEVELOPER · POORNIMA UNIVERSITY`) above the main headline in [Hero.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Hero.tsx). Refactored headline hierarchy into an authentic, executive title layout (`Hi, I'm Somil Mittal` -> `AI & Machine Learning Developer · Poornima University`).
 - **Projects Showcase Realism & Light Mode Polish:** Renamed "Mechanical Modules" to "Featured Projects", removed artificial robotic tags (`STREAM_ACTIVE`, `STATUS: ACTIVE`), screws, and 15° isometric rotation. Standardized project cards on responsive glass containers with authentic badges, clear previews, and accessible buttons.
@@ -264,7 +228,8 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 - **Hybrid AI Engine with Live Internet & Google Search Grounding:** Upgraded [AiAssistant.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/AiAssistant.tsx) to a dual-engine architecture: combines the curated ground-truth knowledge base (verified education, GDG hackathon win, skills, certifications) with live real-time internet fetching. Integrated automated live public GitHub API querying (`api.github.com/users/somil566/repos`) for real-time repository updates and enabled Google Search Grounding (`tools: [{ google_search: {} }]`) on Google Gemini `gemini-3.5-flash-lite` inference with graceful tool fallback on quota limits.
 - **Dual Secret Architecture & Resilient Key Routing:** Resolved secret naming conflict by supporting distinct environment variables: `VITE_GEMINI_API_KEY` (for Google Gemini with Search Grounding) and `VITE_GROQ_API_KEY` (for Groq Cloud). Added smart prefix detection (`gsk_` vs. `AQ.`/`AIza`) to automatically route keys even if swapped. Resolved variable scoping (`Cannot find name 'res'`) with clean explicit `let res: Response` declarations at block roots and seamless multi-provider failover (Gemini -> Groq -> Local Knowledge Base).
 - **Interactive Markdown Link & URL Parsing in Chat:** Upgraded `parseInline` in [AiAssistant.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/AiAssistant.tsx) to parse markdown links (`[Title](url)`) and raw web URLs into styled, high-contrast clickable hyperlinks that open in new tabs with hover transitions. Eliminated awkward scraping disclaimers on LinkedIn / internet inquiries by enriching system prompt context with verified LinkedIn activity.
-- **Workspace Cleanup:** Deleted unused HTML layout drafts, design screenshots, and temporary web assets from the project root to keep the workspace clean and focused.
+- **Kinetic Editorial Depth Redesign (Screen-Recording Style):** Rebuilt the entire portfolio to mirror the high-contrast light editorial motion system (`#F4F4F1` canvas, `#121212` obsidian headlines in *Barlow Condensed*, and `#FF4D00` International Orange accents) with multi-layered 3D scroll parallax (`ThreeDBackground.tsx`, `ThreeDScrollSection.tsx`), top hairline orange scroll progress indicator, circular two-line hamburger triggering a floating `#141414` popover nav (`Header.tsx`), staggered split-letter masked Hero display typography + 3D layered portrait clip wipe + Figma-style corner-handle typewriter code box (`Hero.tsx`, `Hero3DModel.tsx`), 3-card depth-scaled `FEATURED WORK` carousel (`Projects.tsx`), 3-pillar Solutions (`Skills.tsx`), `MY EXPERIENCE` with rolling odometer counters (`Education.tsx`), full-width `#ff4d00` hover-sweep social banners (`About.tsx`), and giant `LET'S TALK ↗` CTA (`Contact.tsx`).
+- **Workspace Cleanup & Consolidation:** Merged `src/styles/{fonts.css,tailwind.css,theme.css,index.css}` into a single unified [src/styles/index.css](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/styles/index.css), removed unused helpers/assets (`useInView.ts`, `image.jpg`, `LinkedIn.svg`, `ATTRIBUTIONS.md`), and pruned dead exports from [TechLogos.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/TechLogos.tsx).
 
 ### 📋 Pending / Future Enhancements
 - [ ] Optimize 3D brain images / media sizes to reduce site load times on mobile.
@@ -275,4 +240,4 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 ---
 
 > [!NOTE]
-> When modifying components, always check if styles are controlled via global tokens in `theme.css` to preserve the unified glowing aesthetic. Avoid hardcoded tailwind values when standard color variables are available.
+> When modifying components, always check if styles are controlled via global tokens in `src/styles/index.css` to preserve the unified light editorial aesthetic. Avoid hardcoded tailwind values when standard color variables are available.

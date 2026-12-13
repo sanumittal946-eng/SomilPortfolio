@@ -1,115 +1,165 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
-import { useInView } from './useInView';
-import { GraduationCap, MapPin } from 'lucide-react';
+import { ArrowRight, GraduationCap, MapPin } from 'lucide-react';
 import { AcmLogo, PyTorchLogo } from './TechLogos';
-import profileImg from '../../assets/image.jpg';
+
+const SOCIAL_BANNERS = [
+  {
+    label: 'GITHUB',
+    href: 'https://github.com/somil566',
+    external: true,
+  },
+  {
+    label: 'LINKEDIN',
+    href: 'https://www.linkedin.com/in/somil-mittal-293a72283',
+    external: true,
+  },
+  {
+    label: 'CREDENTIALS',
+    href: '#certificates',
+    external: false,
+  },
+  {
+    label: 'EMAIL ME',
+    href: 'mailto:somilmittal946@gmail.com',
+    external: false,
+  },
+];
 
 export function About() {
-  const [ref, isInView] = useInView({ threshold: 0.1 });
+  const [hoveredRow, setHoveredRow] = useState<number | null>(null);
 
   return (
-    <section id="about" ref={ref} className="min-h-screen flex items-center justify-center py-14 sm:py-20 px-4 sm:px-6 relative overflow-hidden z-10">
-      
-      {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-electric-purple/5 rounded-full blur-[100px] pointer-events-none z-0" />
-
-      <div className="max-w-7xl w-full relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16"
-        >
-          <h2 className="mb-4 font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-3d-metallic tracking-tighter" style={{ fontWeight: 800 }}>
-            About Me
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary-container via-tertiary-fixed-dim to-secondary-container mx-auto shadow-[0_0_8px_var(--primary-container)]" />
-        </motion.div>
- 
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex justify-center"
-          >
-            {/* Holographic Isometric Avatar frame */}
-            <div className="relative w-full max-w-[280px] sm:max-w-sm aspect-square group select-none">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary-container/20 to-electric-purple/10 rounded-3xl blur-2xl z-0 pointer-events-none group-hover:scale-105 transition-transform duration-500" />
-              <div className="absolute inset-0 bg-glass-white/5 backdrop-blur-md rounded-3xl border border-glass-white/20 p-6 shadow-[0_0_30px_rgba(139,92,246,0.15)] group-hover:border-primary-container/30 group-hover:shadow-[0_0_40px_rgba(195,244,0,0.25)] transition-all duration-500 flex items-center justify-center">
-                <div className="w-full h-full rounded-2xl overflow-hidden border border-glass-white/10 relative">
-                  <img src={profileImg} alt="Somil Mittal" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-deep-void/40 to-transparent pointer-events-none" />
-                </div>
-              </div>
-              <div className="absolute -top-3 -right-3 w-16 h-16 border-t-2 border-r-2 border-primary-container/40 rounded-tr-2xl group-hover:border-primary-container transition-colors duration-500" />
-              <div className="absolute -bottom-3 -left-3 w-16 h-16 border-b-2 border-l-2 border-secondary-container/40 rounded-bl-2xl group-hover:border-secondary-container transition-colors duration-500" />
-            </div>
-          </motion.div>
- 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <p className="text-md md:text-lg mb-8 text-on-surface/80 font-body leading-relaxed">
-              I am a highly motivated BCA (AI & ML) student with a strong passion for Artificial Intelligence,
-              Machine Learning, and building advanced digital architectures. I excel in problem-solving, collaborative
-              team environments, and translating complex mathematical or technical concepts into clean, performant applications.
+    <section id="about" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative border-t border-border">
+      <div className="max-w-7xl mx-auto">
+        {/* Top Split: About Narrative & Bento Specs */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-20 sm:mb-28">
+          <div className="lg:col-span-5">
+            <h2 className="font-display text-5xl sm:text-7xl lg:text-[5.2rem] font-extrabold uppercase tracking-[-0.02em] leading-[0.88] text-foreground mb-5">
+              ABOUT <span className="text-secondary">SOMIL</span>
+            </h2>
+            <p className="font-body text-sm sm:text-base text-muted-foreground leading-relaxed">
+              I&apos;m a BCA (Artificial Intelligence &amp; Machine Learning) student at{' '}
+              <strong className="text-foreground font-semibold">Poornima University</strong> based
+              in Jaipur. I excel at turning mathematical and ML concepts into crisp, dependable
+              web software and real-time computer vision tools.
             </p>
- 
-            <div className="space-y-4">
-              
-              {/* Card 1: Education */}
-              <div className="flex items-start gap-4 p-5 bg-surface-dim rounded-2xl border border-border dark:border-glass-white/10 shadow-sm hover:shadow-md hover:border-primary-container/30 hover:scale-[1.01] transition-all duration-300 relative overflow-hidden group">
-                <div className="w-12 h-12 rounded-xl bg-surface-container/70 border border-border dark:border-glass-white/10 flex items-center justify-center flex-shrink-0 mt-0.5 text-primary-container group-hover:scale-110 transition-transform shadow-xs">
-                  <GraduationCap size={24} />
-                </div>
-                <div>
-                  <h3 className="mb-1 text-sm font-label-caps uppercase tracking-widest text-primary-container font-bold">Education</h3>
-                  <p className="text-on-surface font-semibold text-base font-body">Bachelor of Computer Applications (AI & ML)</p>
-                  <p className="text-xs text-on-surface-variant font-label-caps uppercase tracking-wider font-bold">Poornima University • 2025 - 2028</p>
-                </div>
-              </div>
- 
-              {/* Card 2: Location */}
-              <div className="flex items-start gap-4 p-5 bg-surface-dim rounded-2xl border border-border dark:border-glass-white/10 shadow-sm hover:shadow-md hover:border-secondary-container/30 hover:scale-[1.01] transition-all duration-300 relative overflow-hidden group">
-                <div className="w-12 h-12 rounded-xl bg-surface-container/70 border border-border dark:border-glass-white/10 flex items-center justify-center flex-shrink-0 mt-0.5 text-secondary-container group-hover:scale-110 transition-transform shadow-xs">
-                  <MapPin size={24} />
-                </div>
-                <div>
-                  <h3 className="mb-1 text-sm font-label-caps uppercase tracking-widest text-secondary-container font-bold">Location</h3>
-                  <p className="text-on-surface font-semibold text-base font-body">Jaipur, India</p>
-                  <p className="text-xs text-on-surface-variant font-label-caps uppercase tracking-wider font-bold">Pink City // Rajasthan</p>
-                </div>
-              </div>
- 
-              {/* Card 3: Activities */}
-              <div className="flex items-start gap-4 p-5 bg-surface-dim rounded-2xl border border-border dark:border-glass-white/10 shadow-sm hover:shadow-md hover:border-tertiary-fixed-dim/30 hover:scale-[1.01] transition-all duration-300 relative overflow-hidden group">
-                <div className="w-12 h-12 rounded-xl bg-surface-container/70 border border-border dark:border-glass-white/10 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform shadow-xs">
-                  <AcmLogo size={26} />
-                </div>
-                <div>
-                  <h3 className="mb-1 text-sm font-label-caps uppercase tracking-widest text-tertiary-fixed-dim font-bold">Activities</h3>
-                  <p className="text-on-surface font-semibold text-base font-body">ACM Student Chapter Member</p>
-                  <p className="text-xs text-on-surface-variant font-label-caps uppercase tracking-wider font-bold">Designing Digital Creatives & Organizing Events</p>
-                </div>
-              </div>
+          </div>
 
-              {/* Card 4: AI & ML Specialization */}
-              <div className="flex items-start gap-4 p-5 bg-surface-dim rounded-2xl border border-border dark:border-glass-white/10 shadow-sm hover:shadow-md hover:border-electric-purple/40 hover:scale-[1.01] transition-all duration-300 relative overflow-hidden group">
-                <div className="w-12 h-12 rounded-xl bg-surface-container/70 border border-border dark:border-glass-white/10 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform shadow-xs">
-                  <PyTorchLogo size={26} />
-                </div>
-                <div>
-                  <h3 className="mb-1 text-sm font-label-caps uppercase tracking-widest text-electric-purple font-bold">AI Specialization</h3>
-                  <p className="text-on-surface font-semibold text-base font-body">Neural Models & Computer Vision</p>
-                  <p className="text-xs text-on-surface-variant font-label-caps uppercase tracking-wider font-bold">PyTorch · OpenCV · Tensor Systems · Real-Time Inference</p>
-                </div>
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            <div className="p-5 rounded-2xl bg-card border border-border depth-shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-muted border border-border flex items-center justify-center text-secondary mb-3">
+                <GraduationCap size={20} />
               </div>
-              
+              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block">
+                Education
+              </span>
+              <h3 className="font-headline text-base font-bold text-foreground mt-1">
+                BCA (AI &amp; Machine Learning)
+              </h3>
+              <p className="text-xs text-muted-foreground mt-0.5">Poornima University (2025 – 2028)</p>
             </div>
-          </motion.div>
+
+            <div className="p-5 rounded-2xl bg-card border border-border depth-shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-muted border border-border flex items-center justify-center text-secondary mb-3">
+                <MapPin size={20} />
+              </div>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block">
+                Location
+              </span>
+              <h3 className="font-headline text-base font-bold text-foreground mt-1">
+                Jaipur, Rajasthan
+              </h3>
+              <p className="text-xs text-muted-foreground mt-0.5">India, Open to Remote &amp; On-site</p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-card border border-border depth-shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-muted border border-border flex items-center justify-center mb-3">
+                <AcmLogo size={20} />
+              </div>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block">
+                Community
+              </span>
+              <h3 className="font-headline text-base font-bold text-foreground mt-1">
+                ACM Student Chapter Member
+              </h3>
+              <p className="text-xs text-muted-foreground mt-0.5">Digital Creatives &amp; Tech Events</p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-card border border-border depth-shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-muted border border-border flex items-center justify-center mb-3">
+                <PyTorchLogo size={20} />
+              </div>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block">
+                Specialization
+              </span>
+              <h3 className="font-headline text-base font-bold text-foreground mt-1">
+                Neural Models &amp; Vision
+              </h3>
+              <p className="text-xs text-muted-foreground mt-0.5">PyTorch, OpenCV &amp; Real-Time Inference</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Signature Full-Width Orange Hover Sweep Section (matching video 00:24–00:28) */}
+        <div className="text-center max-w-4xl mx-auto">
+          <motion.h3
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="font-display text-5xl sm:text-7xl lg:text-[5.2rem] font-extrabold uppercase tracking-[-0.02em] leading-[0.9] text-foreground mb-4"
+          >
+            I&apos;M OPEN TO
+            <br />
+            AI &amp; FREELANCE WORK
+          </motion.h3>
+          <p className="font-body text-xs sm:text-sm text-muted-foreground max-w-md mx-auto mb-10">
+            Always building with modern AI pipelines, computer vision, and scalable web tooling.
+            Connect across any platform below.
+          </p>
+
+          <div className="space-y-1">
+            {SOCIAL_BANNERS.map((item, idx) => {
+              const isHovered = hoveredRow === idx;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  onMouseEnter={() => setHoveredRow(idx)}
+                  onMouseLeave={() => setHoveredRow(null)}
+                  className="relative block py-3.5 sm:py-4 px-6 rounded-xl overflow-hidden group transition-colors"
+                >
+                  {/* Full-width sliding International Orange Banner */}
+                  {isHovered && (
+                    <motion.span
+                      layoutId="socialOrangeBanner"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 bg-secondary rounded-xl z-0"
+                    />
+                  )}
+
+                  <div className="relative z-10 flex items-center justify-center gap-4">
+                    <span
+                      className={`font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight transition-colors ${
+                        isHovered ? 'text-white' : 'text-foreground'
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                    <span
+                      className={`w-9 h-9 rounded-full bg-white text-[#121212] flex items-center justify-center transition-all duration-200 shadow-sm ${
+                        isHovered ? 'opacity-100 scale-100 translate-x-0' : 'opacity-0 scale-75 -translate-x-2'
+                      }`}
+                    >
+                      <ArrowRight size={16} strokeWidth={2.25} />
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

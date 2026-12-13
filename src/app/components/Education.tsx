@@ -1,117 +1,157 @@
-import { motion } from 'motion/react';
-import { useInView } from './useInView';
-import { GraduationCap, Calendar, Briefcase } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'motion/react';
+import { Briefcase, GraduationCap } from 'lucide-react';
+import profileCutoutImg from '../../assets/profile_cutout.png';
+import { AcmLogo } from './TechLogos';
+
+function OdometerCount({ target, suffix = '' }: { target: number; suffix?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    let current = 0;
+    const stepTime = Math.max(40, Math.floor(600 / Math.max(1, target)));
+    const timer = setInterval(() => {
+      current++;
+      setCount(current);
+      if (current >= target) clearInterval(timer);
+    }, stepTime);
+    return () => clearInterval(timer);
+  }, [inView, target]);
+
+  return (
+    <div ref={ref} className="font-display text-6xl sm:text-7xl font-extrabold leading-none text-foreground">
+      <span>{count}</span>
+      {suffix && <span className="text-secondary">{suffix}</span>}
+    </div>
+  );
+}
 
 export function Education() {
-  const [ref, isInView] = useInView({ threshold: 0.1 });
-
-  const education = [
+  const milestones = [
     {
-      degree: 'Web Development Intern',
-      branch: 'Codveda Technologies',
-      institution: 'Internship Program — May 2026 - June 2026',
-      year: 'May 2026 - June 2026',
-      grade: 'ISO 9001:2015 & MSME Certified IT Firm',
-      isWork: true,
+      period: 'May 2026 – June 2026',
+      role: 'WEB DEVELOPMENT INTERN',
+      organization: 'Codveda Technologies',
+      details: 'ISO 9001:2015 & MSME Certified IT Firm — Production Web Engineering',
+      icon: Briefcase,
     },
     {
-      degree: 'Bachelor of Computer Application',
-      branch: 'Artificial Intelligence & Machine Learning',
-      institution: 'Poornima University, Jaipur',
-      year: 'Aug. 2025 - Present',
-      grade: 'BCA (AI & ML) Student',
-      isWork: false,
+      period: 'Aug 2025 – Present',
+      role: 'BCA (AI & MACHINE LEARNING)',
+      organization: 'Poornima University, Jaipur',
+      details: 'Artificial Intelligence, Machine Learning & Software Systems',
+      icon: GraduationCap,
     },
     {
-      degree: 'Student Chapter Member',
-      branch: 'Association for Computing Machinery (ACM)',
-      institution: 'Poornima University, Jaipur',
-      year: 'Jan. 2026 - Present',
-      grade: 'Designing Digital Creatives & Organizing Workshops',
-      isWork: false,
+      period: 'Jan 2026 – Present',
+      role: 'ACM STUDENT CHAPTER MEMBER',
+      organization: 'Association for Computing Machinery',
+      details: 'Designing Digital Creatives & Organizing Technical Workshops',
+      icon: 'acm' as const,
     },
   ];
 
   return (
-    <section id="education" ref={ref} className="min-h-screen flex items-center justify-center py-14 sm:py-20 px-4 sm:px-6 relative overflow-hidden z-10">
-      
-      {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-electric-purple/5 rounded-full blur-[100px] pointer-events-none z-0" />
+    <section id="education" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative border-t border-border overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <h2 className="font-display text-5xl sm:text-7xl lg:text-[5.5rem] font-extrabold uppercase tracking-[-0.02em] leading-[0.88] text-foreground mb-12">
+          MY EXPERIENCE
+        </h2>
 
-      <div className="max-w-5xl w-full relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16"
-        >
-          <h2 className="mb-4 font-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-3d-metallic tracking-tighter" style={{ fontWeight: 800 }}>
-             Education &amp; Experience
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary-container via-tertiary-fixed-dim to-secondary-container mx-auto shadow-[0_0_8px_var(--primary-container)]" />
-        </motion.div>
- 
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-4 sm:left-8 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary-container/20 via-tertiary-fixed-dim/20 to-secondary-container/20" />
- 
-          <div className="space-y-8 sm:space-y-12">
-            {education.map((edu, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                className={`relative flex items-center ${
-                  index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                }`}
-              >
-                {/* Timeline Dot */}
-                <div className={`absolute left-4 sm:left-8 md:left-1/2 w-4 sm:w-5 h-4 sm:h-5 rounded-full border-4 border-deep-void transform -translate-x-1/2 z-10 animate-pulse ${
-                  index % 2 === 0 
-                    ? 'bg-primary-container shadow-[0_0_12px_rgba(195,244,0,0.8)]' 
-                    : 'bg-secondary-container shadow-[0_0_12px_rgba(255,74,141,0.8)]'
-                }`} />
- 
-                {/* Content Card */}
-                <div className={`w-full md:w-[calc(50%-3rem)] ml-9 sm:ml-16 md:ml-0 ${index % 2 === 0 ? 'md:mr-auto md:pr-12' : 'md:ml-auto md:pl-12'}`}>
-                  <div className={`p-4 sm:p-6 bg-surface-dim rounded-2xl border border-border dark:border-glass-white/10 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all relative overflow-hidden group ${
-                    index % 2 === 0 ? 'hover:border-primary-container/30' : 'hover:border-secondary-container/30'
-                  }`}>
-                    <div className="flex items-start gap-3.5 sm:gap-4">
-                      <div className={`p-2.5 sm:p-3 rounded-xl flex-shrink-0 border ${
-                        index % 2 === 0 
-                          ? 'bg-primary-container/10 border-primary-container/20 text-emerald-600 dark:text-primary-container' 
-                          : 'bg-secondary-container/10 border-secondary-container/20 text-pink-600 dark:text-secondary-container'
-                      }`}>
-                        {edu.isWork ? (
-                          <Briefcase size={22} strokeWidth={1.5} />
-                        ) : (
-                          <GraduationCap size={22} strokeWidth={1.5} />
-                        )}
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="text-lg sm:text-xl mb-1 font-bold font-headline text-on-surface">
-                          {edu.degree}
-                        </h3>
-                        <p className="text-on-surface/90 mb-1.5 sm:mb-2 font-semibold text-sm sm:text-base font-body">
-                          {edu.branch}
-                        </p>
-                        <p className="text-on-surface-variant mb-2.5 sm:mb-3 text-xs sm:text-sm font-medium font-body">{edu.institution}</p>
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-label-caps uppercase tracking-wider font-semibold text-on-surface-variant">
-                          <div className="flex items-center gap-1.5">
-                            <Calendar size={14} />
-                            <span>{edu.year}</span>
-                          </div>
-                          <span>•</span>
-                          <span className={index % 2 === 0 ? 'text-emerald-600 dark:text-primary-container font-bold' : 'text-pink-600 dark:text-secondary-container font-bold'}>{edu.grade}</span>
-                        </div>
-                      </div>
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Experience Ledger List (5 cols) */}
+          <div className="lg:col-span-5 space-y-6">
+            <p className="font-body text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">
+              Combining academic foundations in Artificial Intelligence &amp; Machine Learning with
+              real-world internship delivery, hackathon victories, and community leadership.
+            </p>
+
+            <div className="divide-y divide-border border-y border-border">
+              {milestones.map((item, idx) => {
+                const LucideIcon = typeof item.icon === 'string' ? null : item.icon;
+                return (
+                  <motion.div
+                    key={item.role}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: idx * 0.08 }}
+                    className="py-5 flex items-start gap-4 group"
+                  >
+                    <div className={`w-10 h-10 rounded-xl bg-card border border-border flex items-center justify-center flex-shrink-0 transition-colors depth-shadow-sm ${LucideIcon ? 'group-hover:bg-secondary group-hover:text-white group-hover:border-secondary' : ''}`}>
+                      {LucideIcon ? <LucideIcon size={18} /> : <AcmLogo size={24} />}
                     </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                    <div>
+                      <h3 className="font-display text-xl font-extrabold uppercase tracking-wide text-foreground">
+                        {item.role}
+                      </h3>
+                      <p className="font-mono text-xs text-secondary font-semibold mt-0.5">
+                        {item.organization} ({item.period})
+                      </p>
+                      <p className="font-body text-xs text-muted-foreground mt-1">
+                        {item.details}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Center: Clean Natural Portrait Cutout (No 3D tilt, No tags, No orange paint filter) */}
+          <div className="lg:col-span-4 flex justify-center">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full max-w-[340px] aspect-square flex items-end justify-center"
+            >
+              <img
+                src={profileCutoutImg}
+                alt="Somil Mittal"
+                draggable={false}
+                className="w-full h-full object-contain object-bottom"
+              />
+            </motion.div>
+          </div>
+
+          {/* Right: Clean Stat Cards with Accurate Counts (3 cols, no corner handle squares or fake 15+) */}
+          <div className="lg:col-span-3 flex flex-col gap-5">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="rounded-2xl border border-border bg-card p-6 depth-shadow-sm"
+            >
+              <OdometerCount target={4} />
+              <p className="font-display text-2xl font-extrabold uppercase tracking-wider text-foreground mt-2">
+                FEATURED PROJECTS
+              </p>
+              <p className="font-body text-xs text-muted-foreground mt-1">
+                Code Connect, AI Finance, Face Vision &amp; Smart Laundry
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.12 }}
+              className="rounded-2xl border border-border bg-card p-6 depth-shadow-sm"
+            >
+              <OdometerCount target={13} />
+              <p className="font-display text-2xl font-extrabold uppercase tracking-wider text-foreground mt-2">
+                CREDLY BADGES
+              </p>
+              <p className="font-body text-xs text-muted-foreground mt-1">
+                Plus 7 Verified Certificates &amp; 1st Place GDG Win
+              </p>
+            </motion.div>
           </div>
         </div>
       </div>

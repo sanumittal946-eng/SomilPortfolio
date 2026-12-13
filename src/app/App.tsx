@@ -101,26 +101,26 @@ export default function App() {
       ) : isNotFound ? (
         <NotFound onReset={handleResetToHome} />
       ) : (
-        <div className="min-h-screen bg-background text-foreground antialiased relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+        <div className="min-h-screen bg-background text-foreground antialiased relative overflow-x-hidden selection:bg-secondary/15 selection:text-secondary">
           <ThreeDBackground />
           <Toaster position="top-right" richColors />
           <Header />
-          <main className="relative z-10 flex flex-col gap-12 sm:gap-16">
+          <main className="relative z-10 flex flex-col">
             <Hero />
-            <ThreeDScrollSection id="section-about">
-              <About />
+            <ThreeDScrollSection id="section-projects">
+              <Projects />
             </ThreeDScrollSection>
             <ThreeDScrollSection id="section-skills">
               <Skills />
-            </ThreeDScrollSection>
-            <ThreeDScrollSection id="section-projects">
-              <Projects />
             </ThreeDScrollSection>
             <ThreeDScrollSection id="section-education">
               <Education />
             </ThreeDScrollSection>
             <ThreeDScrollSection id="section-certificates">
               <Certificates />
+            </ThreeDScrollSection>
+            <ThreeDScrollSection id="section-about">
+              <About />
             </ThreeDScrollSection>
             <ThreeDScrollSection id="section-contact">
               <Contact />

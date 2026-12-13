@@ -71,7 +71,8 @@ ABOUT SOMIL MITTAL:
   - Enhancing Soft Skills and Personality (NPTEL — IIT Roorkee, 2026)
   - Python DSA Completion (Unstop, 2026)
   - Web Development Internship (Codveda Technologies, 2026)
-  - 8 Verified Credly Badges in Cloud, Data Science, and Machine Learning.
+  - Certificate of Achievement — "Moonlight Meets Saturn" Stargazing Event (Ozone Space, in association with ISRO at Rajasthan International Centre, Sept 2026)
+  - 13 Verified Credly Badges in Cloud, Data Science, and Machine Learning.
 - Contact & Links:
   - LinkedIn: https://www.linkedin.com/in/somil-mittal-293a72283
   - GitHub: https://github.com/somil566
@@ -97,7 +98,7 @@ function renderFormattedContent(text: string) {
   const flushList = () => {
     if (currentList.length > 0) {
       elements.push(
-        <ul key={`ul-${elements.length}`} className="my-1.5 space-y-1 pl-4 list-disc marker:text-primary-container">
+        <ul key={`ul-${elements.length}`} className="my-1.5 space-y-1 pl-4 list-disc marker:text-secondary">
           {currentList}
         </ul>
       );
@@ -123,7 +124,7 @@ function renderFormattedContent(text: string) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary-container font-semibold underline underline-offset-2 hover:opacity-80 transition-opacity inline-flex items-center gap-1 mx-0.5"
+            className="text-secondary font-semibold underline underline-offset-2 hover:opacity-80 transition-opacity inline-flex items-center gap-1 mx-0.5"
           >
             {linkText}
           </a>
@@ -133,7 +134,7 @@ function renderFormattedContent(text: string) {
       // Bold: **text**
       if (part.startsWith('**') && part.endsWith('**')) {
         return (
-          <strong key={`bold-${idx}`} className="font-semibold text-on-surface">
+          <strong key={`bold-${idx}`} className="font-semibold text-foreground">
             {part.slice(2, -2)}
           </strong>
         );
@@ -144,7 +145,7 @@ function renderFormattedContent(text: string) {
         return (
           <code
             key={`code-${idx}`}
-            className="px-1.5 py-0.5 rounded bg-surface-dim/80 text-primary-container font-mono text-[11px]"
+            className="px-1.5 py-0.5 rounded bg-muted text-secondary font-mono text-[11px]"
           >
             {part.slice(1, -1)}
           </code>
@@ -159,7 +160,7 @@ function renderFormattedContent(text: string) {
             href={part}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary-container font-mono text-[11px] underline underline-offset-2 hover:opacity-80 transition-opacity break-all inline-block mx-0.5"
+            className="text-secondary font-mono text-[11px] underline underline-offset-2 hover:opacity-80 transition-opacity break-all inline-block mx-0.5"
           >
             {part}
           </a>
@@ -182,7 +183,7 @@ function renderFormattedContent(text: string) {
       flushList();
       const headingText = line.replace(/^#+\s*/, '');
       elements.push(
-        <h5 key={`h-${idx}`} className="font-bold text-primary-container text-xs mt-2 mb-1">
+        <h5 key={`h-${idx}`} className="font-bold text-foreground text-xs mt-2 mb-1">
           {headingText}
         </h5>
       );
@@ -193,7 +194,7 @@ function renderFormattedContent(text: string) {
     if (/^[-*•]\s+/.test(line)) {
       const itemText = line.replace(/^[-*•]\s+/, '');
       currentList.push(
-        <li key={`li-${idx}`} className="text-xs leading-relaxed text-on-surface/90">
+        <li key={`li-${idx}`} className="text-xs leading-relaxed text-foreground/90">
           {parseInline(itemText)}
         </li>
       );
@@ -204,7 +205,7 @@ function renderFormattedContent(text: string) {
     if (/^\d+\.\s+/.test(line)) {
       const itemText = line.replace(/^\d+\.\s+/, '');
       currentList.push(
-        <li key={`li-${idx}`} className="text-xs leading-relaxed text-on-surface/90">
+        <li key={`li-${idx}`} className="text-xs leading-relaxed text-foreground/90">
           {parseInline(itemText)}
         </li>
       );
@@ -223,7 +224,7 @@ function renderFormattedContent(text: string) {
 
     flushList();
     elements.push(
-      <p key={`p-${idx}`} className="text-xs leading-relaxed text-on-surface/90 my-1">
+      <p key={`p-${idx}`} className="text-xs leading-relaxed text-foreground/90 my-1">
         {parseInline(cleanedLine)}
       </p>
     );
@@ -606,56 +607,54 @@ export function AiAssistant() {
       <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="relative group p-3 sm:p-3.5 md:px-5 md:py-3.5 rounded-full bg-surface-dim/95 backdrop-blur-xl border border-primary-container/40 text-on-surface shadow-[0_0_25px_rgba(195,244,0,0.3)] hover:shadow-[0_0_35px_rgba(195,244,0,0.5)] transition-all flex items-center gap-2.5 sm:gap-3 cursor-pointer"
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
+          className="relative group p-3 sm:p-3.5 md:px-5 md:py-3 rounded-full bg-[#121212] hover:bg-secondary text-white border border-white/10 depth-shadow-lg transition-colors flex items-center gap-2.5 cursor-pointer"
         >
           {/* Pulsing online indicator */}
-          <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-primary-container" />
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
           </span>
 
           <div className="flex items-center gap-2">
-            <Bot size={18} className="text-primary-container group-hover:rotate-12 transition-transform sm:w-5 sm:h-5" />
-            <span className="hidden md:inline font-label-caps text-xs uppercase tracking-widest font-bold text-primary-container">
-              AI Assistant
+            <Bot size={18} className="group-hover:rotate-6 transition-transform" />
+            <span className="hidden md:inline font-headline text-xs font-semibold tracking-tight">
+              Ask AI Assistant
             </span>
           </div>
 
-          <Sparkles size={14} className="text-tertiary-fixed-dim animate-pulse hidden sm:inline" />
+          <Sparkles size={13} className="opacity-75 hidden sm:inline" />
         </motion.button>
       </div>
 
-      {/* ── AI Terminal Dialog ── */}
+      {/* ── Minimal Studio AI Dialog ── */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.95 }}
-            transition={{ duration: 0.25 }}
-            className="fixed bottom-20 sm:bottom-24 right-3 sm:right-6 left-3 sm:left-auto w-auto sm:w-[440px] h-[520px] max-h-[78vh] sm:h-[580px] sm:max-h-[84vh] bg-surface-dim/95 backdrop-blur-2xl rounded-3xl border border-glass-white/20 shadow-[0_20px_60px_rgba(2,6,23,0.85)] z-50 flex flex-col overflow-hidden"
+            exit={{ opacity: 0, y: 24, scale: 0.96 }}
+            transition={{ duration: 0.22 }}
+            className="fixed bottom-20 sm:bottom-24 right-3 sm:right-6 left-3 sm:left-auto w-auto sm:w-[420px] h-[520px] max-h-[78vh] sm:h-[560px] sm:max-h-[84vh] bg-card/95 backdrop-blur-2xl rounded-3xl border border-border shadow-2xl z-50 flex flex-col overflow-hidden"
           >
-            {/* Terminal Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-glass-white/10 bg-surface-container/40">
+            {/* Header */}
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-border bg-muted/50">
               <div className="flex items-center gap-2.5">
-                <div className="p-1.5 rounded-xl bg-primary-container/10 border border-primary-container/20 text-primary-container">
+                <div className="w-8 h-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center">
                   <Bot size={16} />
                 </div>
                 <div>
-                  <h4 className="font-label-caps text-xs uppercase tracking-widest font-bold text-on-surface flex items-center gap-1.5">
-                    SOMIL-AI
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <h4 className="font-headline text-xs font-bold text-foreground flex items-center gap-1.5">
+                    Somil&apos;s AI Assistant
                   </h4>
-                  <p className="text-[10px] font-mono text-emerald-400 font-medium">
+                  <p className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-medium">
                     ● Online
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-1">
-                {/* Reset Chat */}
                 <button
                   onClick={() =>
                     setMessages([
@@ -668,15 +667,15 @@ export function AiAssistant() {
                     ])
                   }
                   title="Clear conversation"
-                  className="p-1.5 rounded-lg text-on-surface/50 hover:text-on-surface hover:bg-glass-white/10 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
                 >
                   <RefreshCw size={14} />
                 </button>
 
-                {/* Close */}
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-1.5 rounded-lg text-on-surface/50 hover:text-white hover:bg-glass-white/10 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+                  aria-label="Close assistant"
                 >
                   <X size={16} />
                 </button>
@@ -684,25 +683,29 @@ export function AiAssistant() {
             </div>
 
             {/* Chat Messages Stream */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-4 font-body text-xs leading-relaxed">
+            <div className="flex-1 p-4 overflow-y-auto space-y-4 font-body text-xs leading-relaxed bg-background/50">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
                   className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl p-3.5 shadow-md ${msg.sender === 'user'
-                      ? 'bg-primary-container text-[#161e00] font-medium rounded-tr-sm'
-                      : 'bg-surface-container/70 border border-glass-white/10 text-on-surface/90 rounded-tl-sm'
+                    className={`max-w-[85%] rounded-2xl p-3.5 ${msg.sender === 'user'
+                      ? 'bg-primary text-primary-foreground font-medium rounded-tr-sm shadow-xs'
+                      : 'bg-card border border-border text-foreground rounded-tl-sm shadow-2xs'
                       }`}
                   >
-                    {renderFormattedContent(msg.text)}
+                    {msg.sender === 'user' ? (
+                      <p className="text-xs leading-relaxed">{msg.text}</p>
+                    ) : (
+                      renderFormattedContent(msg.text)
+                    )}
 
                     {/* Action Button inside AI message */}
                     {msg.action && (
                       <button
                         onClick={() => executeAction(msg.action!.sectionId)}
-                        className="mt-3 px-3 py-1.5 rounded-lg bg-primary-container/15 hover:bg-primary-container text-primary-container hover:text-[#161e00] border border-primary-container/30 transition-all font-label-caps text-[10px] uppercase font-bold tracking-wider flex items-center gap-1.5 cursor-pointer"
+                        className="mt-3 px-3 py-1.5 rounded-full bg-muted hover:bg-primary text-foreground hover:text-primary-foreground border border-border transition-all font-headline text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer"
                       >
                         <Zap size={11} />
                         {msg.action.label}
@@ -710,18 +713,18 @@ export function AiAssistant() {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-[9px] font-mono text-on-surface/40 mt-1 px-1">
+                  <div className="flex items-center gap-1.5 text-[9px] font-mono text-muted-foreground mt-1 px-1">
                     <span>{msg.timestamp}</span>
                   </div>
                 </div>
               ))}
 
               {isTyping && (
-                <div className="flex items-center gap-2 p-3 rounded-2xl bg-surface-container/50 border border-glass-white/10 w-fit">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary-container animate-bounce" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary-container animate-bounce [animation-delay:0.2s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary-container animate-bounce [animation-delay:0.4s]" />
-                  <span className="text-[10px] font-mono text-primary-container ml-1">
+                <div className="flex items-center gap-2 p-3 rounded-2xl bg-card border border-border w-fit shadow-2xs">
+                  <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-bounce" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-bounce [animation-delay:0.2s]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-bounce [animation-delay:0.4s]" />
+                  <span className="text-[10px] font-mono text-muted-foreground ml-1">
                     Thinking...
                   </span>
                 </div>
@@ -730,12 +733,12 @@ export function AiAssistant() {
             </div>
 
             {/* Quick Prompts Bar */}
-            <div className="px-3 py-2 border-t border-glass-white/10 bg-surface-container/20 flex gap-1.5 overflow-x-auto no-scrollbar">
+            <div className="px-3 py-2 border-t border-border bg-muted/40 flex gap-1.5 overflow-x-auto hide-scrollbar">
               {QUICK_PROMPTS.map((qp, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleSend(qp.query)}
-                  className="whitespace-nowrap px-2.5 py-1 rounded-full bg-glass-white/5 hover:bg-primary-container/15 text-on-surface/75 hover:text-primary-container border border-glass-white/10 hover:border-primary-container/30 transition-all text-[10px] font-mono flex items-center gap-1 cursor-pointer flex-shrink-0"
+                  className="whitespace-nowrap px-3 py-1 rounded-full bg-card hover:bg-muted text-foreground/80 hover:text-foreground border border-border transition-all text-[10px] font-medium flex items-center gap-1 cursor-pointer flex-shrink-0"
                 >
                   <span>{qp.icon}</span>
                   <span>{qp.label}</span>
@@ -749,19 +752,20 @@ export function AiAssistant() {
                 e.preventDefault();
                 handleSend();
               }}
-              className="p-3 border-t border-glass-white/10 bg-surface-dim flex items-center gap-2"
+              className="p-3 border-t border-border bg-card flex items-center gap-2"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask anything about Somil..."
-                className="flex-1 bg-surface-container/60 border border-glass-white/10 rounded-xl px-3.5 py-2.5 text-xs text-on-surface placeholder:text-on-surface/40 focus:outline-none focus:border-primary-container/50 focus:shadow-[0_0_12px_rgba(195,244,0,0.15)] font-body"
+                className="flex-1 bg-muted/50 border border-border rounded-full px-4 py-2.5 text-xs text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-secondary/25 focus:border-secondary font-body"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isTyping}
-                className="p-2.5 rounded-xl bg-primary-container text-[#161e00] disabled:opacity-40 disabled:cursor-not-allowed hover:scale-105 active:scale-95 transition-all shadow-md shadow-primary-container/20 cursor-pointer"
+                className="p-2.5 rounded-full bg-primary text-primary-foreground disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 active:scale-95 transition-all shadow-xs cursor-pointer"
+                aria-label="Send message"
               >
                 <Send size={15} />
               </button>

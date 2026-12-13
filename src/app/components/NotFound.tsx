@@ -13,20 +13,20 @@ export function NotFound({ onReset }: NotFoundProps) {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-6 py-12 text-center selection:bg-primary-container selection:text-on-primary-container">
-      <div className="max-w-md w-full">
-        <div className="font-headline text-8xl sm:text-9xl font-extrabold tracking-tighter text-on-surface mb-2 select-none">
+    <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-6 py-12 text-center">
+      <div className="max-w-md w-full p-8 sm:p-10 rounded-3xl bg-card border border-border work-frame-shadow">
+        <div className="font-headline text-7xl sm:text-8xl font-extrabold tracking-tighter text-foreground mb-2 select-none">
           404
         </div>
-        <h1 className="font-headline text-2xl sm:text-3xl font-bold text-on-surface mb-3 tracking-tight">
+        <h1 className="font-headline text-2xl font-bold text-foreground mb-3 tracking-tight">
           Page Not Found
         </h1>
-        <p className="font-body text-base text-on-surface-variant mb-8 leading-relaxed">
-          The page you are looking for doesn't exist or has been moved.
+        <p className="font-body text-sm sm:text-base text-muted-foreground mb-8 leading-relaxed">
+          The page you are looking for doesn&apos;t exist or has been moved.
         </p>
         <button
           onClick={handleGoHome}
-          className="inline-flex items-center justify-center px-8 py-3.5 bg-primary-container text-on-primary-container rounded-xl font-headline font-semibold text-sm hover:opacity-90 transition-all cursor-pointer shadow-md"
+          className="inline-flex items-center justify-center px-7 py-3 bg-primary text-primary-foreground rounded-full font-headline font-semibold text-xs sm:text-sm hover:opacity-90 transition-all cursor-pointer shadow-sm"
         >
           Back to Home
         </button>
