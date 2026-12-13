@@ -41,7 +41,6 @@ The project is built using a modern, performant, and visual-first web stack:
 graph TD
   Root[Create Personal Portfolio Website] --> src[src]
   Root --> public[public]
-  Root --> github[.github/workflows]
   
   src --> app[src/app]
   src --> styles[src/styles]
@@ -145,9 +144,9 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 
 ### 11. 404 Page & Error Resilience
 - **[public/404.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/404.html):**
-  - Ultra-clean, minimal, zero-clutter 404 page: large bold `404`, `Page Not Found` heading, concise subtitle, and a single `Back to Home` button pointing to `/SomilPortfolio/`.
+  - Ultra-clean, minimal, zero-clutter 404 page: large bold `404`, `Page Not Found` heading, concise subtitle, and a single `Back to Home` button pointing to `/`.
   - Zero external dependencies with embedded styling and fast loading.
-  - Automatically copied to `/dist/404.html` on build for GitHub Pages server-level route fallback.
+  - Automatically copied to `/dist/404.html` on build for Cloudflare Pages server-level route fallback.
 - **[NotFound.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/NotFound.tsx):**
   - Clean, minimal React component rendering only the 404 error and a "Back to Home" button.
 - **[ErrorBoundary.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/ErrorBoundary.tsx):**
@@ -158,7 +157,7 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
   - Full-featured Privacy Policy page styled to match the dark/light portfolio aesthetic with clean typography, legal sections (Personal Data, Cookies, Usage Data, Text Messages Privacy Notice, Data Retention & Deletion), theme switcher, and an easy "Back to Portfolio" navigation action.
   - Dynamically reachable via footer link, direct hash `#privacy`, query `?page=privacy`, or route `/privacy`.
 - **[public/privacy.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/privacy.html):**
-  - Dedicated standalone static Privacy Policy document copied to `dist/privacy.html` for direct external linking on GitHub Pages (`https://sanumittal946-eng.github.io/SomilPortfolio/privacy.html`).
+  - Dedicated standalone static Privacy Policy document copied to `dist/privacy.html` for direct external linking on Cloudflare Pages (`/privacy.html`).
 - **[Footer.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Footer.tsx):**
   - Full 4-column structured editorial footer featuring Somil's `[SM]` monogram brand summary & social links, section navigation, core focus list, live availability & CV download card, Privacy Policy modal/route trigger, and Back to Top button.
 
@@ -166,15 +165,13 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 
 ## 🚀 CI/CD & Deployment Pipeline
 
-- **Platform:** GitHub Pages
-- **Configuration Workflow:** [.github/workflows/deploy.yml](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/.github/workflows/deploy.yml)
-- **Process:**
-  1. Triggers on any pushes to the `main` branch or manual `workflow_dispatch`.
-  2. Runs builds inside an Ubuntu container utilizing Node 22 LTS.
-  3. Installs dependencies using `npm ci`.
-  4. Injects dual environment secrets (`VITE_GEMINI_API_KEY` for Google Gemini with Google Search Grounding and `VITE_GROQ_API_KEY` for Groq Cloud inference).
-  5. Bundles static outputs via `npm run build` (outputs to the `/dist` directory).
-  6. Deploys the content of `/dist` directly to GitHub Pages environments utilizing standard actions: `actions/upload-pages-artifact@v3` and `actions/deploy-pages@v4`.
+- **Platform:** Cloudflare Pages (migrated from GitHub Pages; `.github/workflows/deploy.yml` removed)
+- **Vite Base Path:** `/` configured in [vite.config.ts](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/vite.config.ts)
+- **Build & Deploy Process:**
+  1. Connected GitHub repository (`sanumittal946-eng/SomilPortfolio`, `main` branch) to Cloudflare Pages.
+  2. Build command: `npm run build`, output directory: `dist`.
+  3. Cloudflare Pages Environment Variables: `VITE_GEMINI_API_KEY` and `VITE_GROQ_API_KEY`.
+  4. Static assets ([public/404.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/404.html), [public/privacy.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/privacy.html), [public/favicon.png](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/favicon.png), [public/robots.txt](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/robots.txt), [public/sitemap.xml](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/sitemap.xml)) deploy automatically alongside bundled JS/CSS/media assets.
 
 ---
 
@@ -230,6 +227,7 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 - **Interactive Markdown Link & URL Parsing in Chat:** Upgraded `parseInline` in [AiAssistant.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/AiAssistant.tsx) to parse markdown links (`[Title](url)`) and raw web URLs into styled, high-contrast clickable hyperlinks that open in new tabs with hover transitions. Eliminated awkward scraping disclaimers on LinkedIn / internet inquiries by enriching system prompt context with verified LinkedIn activity.
 - **Kinetic Editorial Depth Redesign (Screen-Recording Style):** Rebuilt the entire portfolio to mirror the high-contrast light editorial motion system (`#F4F4F1` canvas, `#121212` obsidian headlines in *Barlow Condensed*, and `#FF4D00` International Orange accents) with multi-layered 3D scroll parallax (`ThreeDBackground.tsx`, `ThreeDScrollSection.tsx`), top hairline orange scroll progress indicator, circular two-line hamburger triggering a floating `#141414` popover nav (`Header.tsx`), staggered split-letter masked Hero display typography + 3D layered portrait clip wipe + Figma-style corner-handle typewriter code box (`Hero.tsx`, `Hero3DModel.tsx`), 3-card depth-scaled `FEATURED WORK` carousel (`Projects.tsx`), 3-pillar Solutions (`Skills.tsx`), `MY EXPERIENCE` with rolling odometer counters (`Education.tsx`), full-width `#ff4d00` hover-sweep social banners (`About.tsx`), and giant `LET'S TALK ↗` CTA (`Contact.tsx`).
 - **Workspace Cleanup & Consolidation:** Merged `src/styles/{fonts.css,tailwind.css,theme.css,index.css}` into a single unified [src/styles/index.css](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/styles/index.css), removed unused helpers/assets (`useInView.ts`, `image.jpg`, `LinkedIn.svg`, `ATTRIBUTIONS.md`), and pruned dead exports from [TechLogos.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/TechLogos.tsx).
+- **Cloudflare Pages Migration:** Removed `.github/workflows/deploy.yml`, updated Vite `base` from `/SomilPortfolio/` to `/` in [vite.config.ts](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/vite.config.ts), updated routing and error/privacy redirects (`App.tsx`, `NotFound.tsx`, `ErrorBoundary.tsx`, `PrivacyPolicy.tsx`, `public/404.html`, `public/privacy.html`), added `public/favicon.png`, and updated SEO metadata/sitemap URLs (`index.html`, `public/robots.txt`, `public/sitemap.xml`).
 
 ### 📋 Pending / Future Enhancements
 - [ ] Optimize 3D brain images / media sizes to reduce site load times on mobile.

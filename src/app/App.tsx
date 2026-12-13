@@ -44,15 +44,11 @@ export default function App() {
         return;
       }
 
-      // Normalized path matching for GitHub Pages base (/SomilPortfolio/) and local dev (/)
+      // Normalized path matching for Cloudflare Pages root (/) and local dev (/)
       const normalized = pathname.replace(/\/+$/, '') || '/';
       const validPaths = [
         '/',
-        '/somilportfolio',
         '/index.html',
-        '/somilportfolio/index.html',
-        '/somilportfolio/privacy',
-        '/somilportfolio/privacy.html',
         '/privacy',
         '/privacy.html',
       ];
@@ -71,10 +67,7 @@ export default function App() {
   }, []);
 
   const handleResetToHome = () => {
-    const base = window.location.pathname.toLowerCase().includes('/somilportfolio')
-      ? '/SomilPortfolio/'
-      : '/';
-    window.history.pushState(null, '', base);
+    window.history.pushState(null, '', '/');
     setIsNotFound(false);
     setIsPrivacy(false);
   };
@@ -86,10 +79,7 @@ export default function App() {
   };
 
   const handleBackFromPrivacy = () => {
-    const base = window.location.pathname.toLowerCase().includes('/somilportfolio')
-      ? '/SomilPortfolio/'
-      : '/';
-    window.history.pushState(null, '', base);
+    window.history.pushState(null, '', '/');
     setIsPrivacy(false);
     setIsNotFound(false);
   };

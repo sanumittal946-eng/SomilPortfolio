@@ -25,7 +25,7 @@ export class ErrorBoundary extends Component<Props, State> {
   private handleReset = () => {
     this.setState({ hasError: false });
     try {
-      window.location.href = window.location.origin + '/SomilPortfolio/';
+      window.location.href = '/';
     } catch {
       window.location.reload();
     }

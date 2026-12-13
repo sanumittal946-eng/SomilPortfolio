@@ -7,8 +7,7 @@ export function NotFound({ onReset }: NotFoundProps) {
     if (onReset) {
       onReset();
     } else {
-      const baseUrl = window.location.origin + '/SomilPortfolio/';
-      window.location.href = baseUrl;
+      window.location.href = '/';
     }
   };
 

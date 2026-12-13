@@ -27,14 +27,13 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
     }
   };
 
+  const siteUrl = typeof window !== 'undefined' ? `${window.location.origin}/` : '/';
+
   const handleReturn = () => {
     if (onBack) {
       onBack();
     } else {
-      const base = window.location.pathname.toLowerCase().includes('/somilportfolio')
-        ? '/SomilPortfolio/'
-        : '/';
-      window.location.href = base;
+      window.location.href = '/';
     }
   };
 
@@ -172,12 +171,12 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
               <li>
                 <strong className="text-on-surface">Website</strong> refers to Somil Mittal | AI &amp; Machine Learning Developer Portfolio, accessible from{' '}
                 <a
-                  href="https://sanumittal946-eng.github.io/SomilPortfolio/"
+                  href={siteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-secondary underline hover:opacity-80"
                 >
-                  https://sanumittal946-eng.github.io/SomilPortfolio/
+                  {siteUrl}
                 </a>.
               </li>
               <li>
