@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://somil-portfolio.pages.dev/sitemap.xml
+Sitemap: https://somilportfolio.sanumittal946.workers.dev/sitemap.xml
