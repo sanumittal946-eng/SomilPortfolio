@@ -109,7 +109,7 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 ### 5. Featured Work Depth Carousel (`Projects.tsx`)
 - **[Projects.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Projects.tsx):**
   - Giant `FEATURED WORK` headline with `Project X of 4` counter and circular `←` / `→` arrows.
-  - 3-card asymmetric depth-scaled showcase stage elevating the active center project frame (*Code Connect*, *AI Finance Advisor*, *Face Recognition Attendance*, *Smart Laundry System*) with organic clip wipe and click-to-inspect lightbox modal.
+  - 3-card asymmetric depth-scaled showcase stage elevating the active center project frame (*Code Connect*, *AI Finance Advisor*, *Face Recognition Attendance*, *Smart Laundry System* — live demo at `https://smart-laundry-system.somilmittal946.workers.dev/`) with organic clip wipe and click-to-inspect lightbox modal.
 
 ### 6. Solutions, Experience & Orange-Sweep Social Links
 - **[Skills.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/Skills.tsx):** `AI & WEB DEVELOPMENT SOLUTIONS` 3-column capability pillars (*AI & Computer Vision*, *Full-Stack Engineering*, *Web Core & Systems*) plus a Software & Tools ecosystem strip powered by official SVG icon files stored in `src/assets/icons/` and mapped via **[TechLogos.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/TechLogos.tsx)** (Python, OpenCV, PyTorch, TensorFlow, React, Next.js, TypeScript, PostgreSQL, MySQL, HTML5, CSS3, JavaScript, Tailwind CSS, C, Flutter, VS Code, Git, GitHub, Vite, Figma, Canva, Vercel, ACM). Zero arbitrary percentage bars or numeric index prefixes.

@@ -63,7 +63,7 @@ ABOUT SOMIL MITTAL:
   1. Code Connect: 1st Place Winner in GDG On Campus Hackathon. Developer collaboration hub featuring real-time Code Space, collaborative Pod Space, an AI Assistant, and gamified coding challenges.
   2. Face Recognition Attendance System: Computer vision and OpenCV-powered biometric identification system for automated logging.
   3. AI Finance Advisor: Full-stack SaaS platform (Next.js, Supabase, Prisma, PostgreSQL, Chart.js, Stripe) for automated financial insights.
-  4. Laundry Management System: Relational database management and customer billing application.
+  4. Smart Laundry System: Relational database management and customer billing application (Live Demo: https://smart-laundry-system.somilmittal946.workers.dev/).
 - Honors & Certifications:
   - 1st Place Winner — "Let's Hack It" Hackathon (GDG Poornima University, 2025)
   - Google Gemini Certified Student (2026)

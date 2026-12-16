@@ -59,7 +59,7 @@ const PROJECTS: ProjectItem[] = [
       'Relational SQL database management application engineered for commercial laundry tracking, customer order histories, and automated invoice billing.',
     tags: ['Python', 'SQL', 'Database Design', 'Billing'],
     image: laundryImg,
-    demoUrl: 'https://github.com/somil566/smart-laundry-system.git',
+    demoUrl: 'https://smart-laundry-system.somilmittal946.workers.dev/',
     githubUrl: 'https://github.com/somil566/smart-laundry-system.git',
   },
 ];
