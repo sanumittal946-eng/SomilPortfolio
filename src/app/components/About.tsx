@@ -78,12 +78,12 @@ export function About() {
                 <AcmLogo size={20} />
               </div>
               <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block">
-                Community
+                Memberships
               </span>
               <h3 className="font-headline text-base font-bold text-foreground mt-1">
-                ACM Student Chapter Member
+                ACM &amp; IAENG Member (#562225)
               </h3>
-              <p className="text-xs text-muted-foreground mt-0.5">Digital Creatives &amp; Tech Events</p>
+              <p className="text-xs text-muted-foreground mt-0.5">ACM Student Chapter &amp; International Association of Engineers</p>
             </div>
 
             <div className="p-5 rounded-2xl bg-card border border-border depth-shadow-sm">

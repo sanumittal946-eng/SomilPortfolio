@@ -8,6 +8,7 @@ import unstopCertJpg from '../../assets/UNSTOP DSA in Python.jpg';
 import gdgCertJpeg from '../../assets/Google DEV won.jpeg';
 import codvedaCertPdf from '../../assets/Codveda Internship Certificate.pdf';
 import ozoneSpaceCertJpg from '../../assets/Ozone Space ISRO Certificate.jpg';
+import iaengCertPdf from '../../assets/IAENG Membership Certificate.pdf';
 
 interface CertificateItem {
   index: string;
@@ -82,6 +83,13 @@ export function Certificates() {
       platform: 'NPTEL — IIT Kharagpur',
       year: '2025',
       pdfUrl: nptelHappinessCertPdf as string,
+    },
+    {
+      index: '08',
+      name: 'IAENG Official Membership (Member #562225)',
+      platform: 'International Association of Engineers (IAENG)',
+      year: '2026',
+      pdfUrl: iaengCertPdf as string,
     },
   ];
 

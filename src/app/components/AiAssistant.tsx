@@ -51,9 +51,10 @@ ABOUT SOMIL MITTAL:
 - Role: BCA (AI & ML) Student, AI/ML Developer, Full-Stack Web Developer.
 - Location: Jaipur, Rajasthan, India.
 - Education: Bachelor of Computer Applications in Artificial Intelligence & Machine Learning at Poornima University, Jaipur (2025–2028).
-- Work Experience:
+- Work Experience & Memberships:
   - Web Development Intern at Codveda Technologies (May 2026 – June 2026).
   - Student Chapter Member at ACM (Jan 2026 – Present).
+  - Official Member of IAENG — International Association of Engineers, Member #562225 (Since 10 April 2026).
 - Core Technical Skills:
   - Languages: Python (primary), C, JavaScript (ES6+), TypeScript, SQL.
   - AI & Machine Learning: OpenCV, Computer Vision, Face Recognition, Deep Learning architectures, PyTorch, Prompt Engineering.
@@ -72,6 +73,7 @@ ABOUT SOMIL MITTAL:
   - Python DSA Completion (Unstop, 2026)
   - Web Development Internship (Codveda Technologies, 2026)
   - Certificate of Achievement — "Moonlight Meets Saturn" Stargazing Event (Ozone Space, in association with ISRO at Rajasthan International Centre, Sept 2026)
+  - IAENG Official Membership Letter — Member #562225 (International Association of Engineers, since 10 April 2026)
   - 13 Verified Credly Badges in Cloud, Data Science, and Machine Learning.
 - Contact & Links:
   - LinkedIn: https://www.linkedin.com/in/somil-mittal-293a72283
@@ -492,18 +494,18 @@ export function AiAssistant() {
       };
     }
 
-    // Experience / Internship
-    if (lower.includes('experience') || lower.includes('intern') || lower.includes('job') || lower.includes('codveda') || lower.includes('acm')) {
+    // Experience / Internship / Memberships
+    if (lower.includes('experience') || lower.includes('intern') || lower.includes('job') || lower.includes('codveda') || lower.includes('acm') || lower.includes('iaeng') || lower.includes('member')) {
       return {
-        reply: "Somil completed a Web Development Internship at Codveda Technologies and is an active Student Chapter Member at ACM (Association for Computing Machinery).",
+        reply: "Somil completed a Web Development Internship at Codveda Technologies, is an active Student Chapter Member at ACM (Association for Computing Machinery), and is an Official Member of IAENG — International Association of Engineers (Member #562225, since April 2026).",
         action: { label: 'View Experience', sectionId: 'education' },
       };
     }
 
     // Certifications & Badges
-    if (lower.includes('certif') || lower.includes('nptel') || lower.includes('badge') || lower.includes('credly') || lower.includes('google')) {
+    if (lower.includes('certif') || lower.includes('nptel') || lower.includes('badge') || lower.includes('credly') || lower.includes('google') || lower.includes('isro') || lower.includes('iaeng')) {
       return {
-        reply: "Somil holds credentials including Google Gemini Certified Student, NPTEL — IIT Kharagpur, NPTEL — IIT Roorkee, Unstop Python DSA, and 8 verified Credly digital badges in Cloud and AI.",
+        reply: "Somil holds 8 verified certificates and achievements — including Google Gemini Certified Student, 1st Place GDG Hackathon, Codveda Internship, Ozone Space (ISRO) Stargazing Event, Unstop Python DSA, NPTEL (IIT Roorkee & IIT Kharagpur), IAENG Official Membership (#562225) — plus 13 verified Credly digital badges.",
         action: { label: 'View Certificates', sectionId: 'certificates' },
       };
     }

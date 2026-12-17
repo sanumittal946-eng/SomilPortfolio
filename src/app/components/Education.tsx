@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
-import { Briefcase, GraduationCap } from 'lucide-react';
+import { Briefcase, Globe, GraduationCap } from 'lucide-react';
 import profileCutoutImg from '../../assets/profile_cutout.png';
 import { AcmLogo } from './TechLogos';
 
@@ -51,6 +51,13 @@ export function Education() {
       organization: 'Association for Computing Machinery',
       details: 'Designing Digital Creatives & Organizing Technical Workshops',
       icon: 'acm' as const,
+    },
+    {
+      period: 'Apr 2026 – Present',
+      role: 'IAENG MEMBER (#562225)',
+      organization: 'International Association of Engineers',
+      details: 'Official International Engineering & Computer Science Member (ID: 562225)',
+      icon: Globe,
     },
   ];
 
@@ -149,7 +156,7 @@ export function Education() {
                 CREDLY BADGES
               </p>
               <p className="font-body text-xs text-muted-foreground mt-1">
-                Plus 7 Verified Certificates &amp; 1st Place GDG Win
+                Plus 8 Verified Certificates &amp; 1st Place GDG Win
               </p>
             </motion.div>
           </div>
