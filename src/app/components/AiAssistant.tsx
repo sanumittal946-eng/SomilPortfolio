@@ -65,12 +65,17 @@ ABOUT SOMIL MITTAL:
   2. Face Recognition Attendance System: Computer vision and OpenCV-powered biometric identification system for automated logging.
   3. AI Finance Advisor: Full-stack SaaS platform (Next.js, Supabase, Prisma, PostgreSQL, Chart.js, Stripe) for automated financial insights.
   4. Smart Laundry System: Relational database management and customer billing application (Live Demo: https://smart-laundry-system.somilmittal946.workers.dev/).
-- Honors & Certifications:
-  - 1st Place Winner — "Let's Hack It" Hackathon (GDG Poornima University, 2025)
+- Honors, Certifications, Hackathons & Memberships:
+  - 1st Place Winner — "Let's Hack It" Hackathon (GDG On Campus, Poornima University, 2025)
+  - Devcation Delhi 2026 Hackathon Participant (GDG On Campus IGDTUW × IIT Delhi, 2026)
+  - Nexora'26 Hackathon Participant as Team Code Masters (Cyber Space Club, Manipal University Jaipur × Rabbitt AI, 2026)
+  - HackTheRank Online Quiz Event Participant (HackerRank)
   - Google Gemini Certified Student (2026)
+  - Google for Education AI Implementation Program — 2-Hour Student AI Masterclass (upEducators, 18 April 2026)
+  - Python Essentials 1 (Cisco Networking Academy & Python Institute, 19 Feb 2026)
+  - Python DSA Completion (Unstop)
   - The Science of Happiness and Well-being (NPTEL — IIT Kharagpur, 2025)
   - Enhancing Soft Skills and Personality (NPTEL — IIT Roorkee, 2026)
-  - Python DSA Completion (Unstop, 2026)
   - Web Development Internship (Codveda Technologies, 2026)
   - Certificate of Achievement — "Moonlight Meets Saturn" Stargazing Event (Ozone Space, in association with ISRO at Rajasthan International Centre, Sept 2026)
   - IAENG Official Membership Letter — Member #562225 (International Association of Engineers, since 10 April 2026)
@@ -495,17 +500,17 @@ export function AiAssistant() {
     }
 
     // Experience / Internship / Memberships
-    if (lower.includes('experience') || lower.includes('intern') || lower.includes('job') || lower.includes('codveda') || lower.includes('acm') || lower.includes('iaeng') || lower.includes('member')) {
+    if (lower.includes('experience') || lower.includes('intern') || lower.includes('job') || lower.includes('codveda') || lower.includes('acm') || lower.includes('iaeng') || lower.includes('member') || lower.includes('devcation') || lower.includes('nexora') || lower.includes('hacktherank')) {
       return {
-        reply: "Somil completed a Web Development Internship at Codveda Technologies, is an active Student Chapter Member at ACM (Association for Computing Machinery), and is an Official Member of IAENG — International Association of Engineers (Member #562225, since April 2026).",
+        reply: "Somil completed a Web Development Internship at Codveda Technologies, is an active ACM Student Chapter Member and IAENG Official Member (#562225), won 1st Place at GDG Let's Hack It, and participated in Devcation Delhi 2026 (IGDTUW × IIT Delhi), Nexora'26 (Manipal University Jaipur), and HackTheRank.",
         action: { label: 'View Experience', sectionId: 'education' },
       };
     }
 
     // Certifications & Badges
-    if (lower.includes('certif') || lower.includes('nptel') || lower.includes('badge') || lower.includes('credly') || lower.includes('google') || lower.includes('isro') || lower.includes('iaeng')) {
+    if (lower.includes('certif') || lower.includes('nptel') || lower.includes('badge') || lower.includes('credly') || lower.includes('google') || lower.includes('isro') || lower.includes('iaeng') || lower.includes('cisco') || lower.includes('upeducator') || lower.includes('hackerrank')) {
       return {
-        reply: "Somil holds 8 verified certificates and achievements — including Google Gemini Certified Student, 1st Place GDG Hackathon, Codveda Internship, Ozone Space (ISRO) Stargazing Event, Unstop Python DSA, NPTEL (IIT Roorkee & IIT Kharagpur), IAENG Official Membership (#562225) — plus 13 verified Credly digital badges.",
+        reply: "Somil holds 13 verified certificates and achievements — including Google Gemini Certified Student, Google for Education AI Masterclass (upEducators), 1st Place GDG Hackathon, Devcation Delhi 2026, Nexora'26 (Manipal University Jaipur), Cisco Python Essentials 1, Unstop Python DSA, HackerRank HackTheRank, Codveda Internship, Ozone Space (ISRO), NPTEL (IIT Roorkee & IIT Kharagpur), and IAENG Membership (#562225) — plus 13 verified Credly digital badges.",
         action: { label: 'View Certificates', sectionId: 'certificates' },
       };
     }

@@ -9,11 +9,17 @@ import gdgCertJpeg from '../../assets/Google DEV won.jpeg';
 import codvedaCertPdf from '../../assets/Codveda Internship Certificate.pdf';
 import ozoneSpaceCertJpg from '../../assets/Ozone Space ISRO Certificate.jpg';
 import iaengCertPdf from '../../assets/IAENG Membership Certificate.pdf';
+import ciscoPythonJpg from '../../assets/Cisco Python Essentials 1.jpg';
+import upEducatorsAiPng from '../../assets/upEducators Google AI Masterclass.png';
+import devcationDelhiJpg from '../../assets/Devcation Delhi 2026 Certificate.jpg';
+import nexoraManipalJpg from '../../assets/Nexora 26 Manipal University Certificate.jpg';
+import hackerRankQuizJpg from '../../assets/HackerRank HackTheRank Certificate.jpg';
 
 interface CertificateItem {
   index: string;
   name: string;
   platform: string;
+  detail?: string;
   year: string;
   pdfUrl: string;
 }
@@ -39,57 +45,105 @@ export function Certificates() {
       index: '01',
       name: 'Gemini Certified Student',
       platform: 'Google',
+      detail: 'Certified in AI Fundamentals & Applied Generative AI',
       year: '2026',
       pdfUrl: googleCertPdf as string,
     },
     {
       index: '02',
+      name: 'Google for Education AI Implementation Program',
+      platform: 'upEducators · Google for Education Partner',
+      detail: '2-Hour Student AI Masterclass · 18 Apr 2026',
+      year: '2026',
+      pdfUrl: upEducatorsAiPng as string,
+    },
+    {
+      index: '03',
       name: "1st Place — Let's Hack It Hackathon",
       platform: 'GDG On Campus, Poornima University',
+      detail: 'Winner — Built Code Connect Collaborative Platform',
       year: '2025',
       pdfUrl: gdgCertJpeg as string,
     },
     {
-      index: '03',
+      index: '04',
+      name: 'Devcation Delhi 2026',
+      platform: 'GDG On Campus (IGDTUW × IIT Delhi)',
+      detail: 'Certificate of Participation · Poornima University, Jaipur',
+      year: '2026',
+      pdfUrl: devcationDelhiJpg as string,
+    },
+    {
+      index: '05',
+      name: "Nexora'26 Hackathon (Team Code Masters)",
+      platform: 'Manipal University Jaipur · Cyber Space Club × Rabbitt AI',
+      detail: 'Participated representing Team Code Masters',
+      year: '2026',
+      pdfUrl: nexoraManipalJpg as string,
+    },
+    {
+      index: '06',
       name: 'Web Development Intern',
       platform: 'Codveda Technologies',
+      detail: 'Production Web Engineering Internship',
       year: '2026',
       pdfUrl: codvedaCertPdf as string,
     },
     {
-      index: '04',
+      index: '07',
+      name: 'IAENG Official Membership (Member #562225)',
+      platform: 'International Association of Engineers (IAENG)',
+      detail: 'Official Member Since 10 April 2026',
+      year: '2026',
+      pdfUrl: iaengCertPdf as string,
+    },
+    {
+      index: '08',
       name: 'Moonlight Meets Saturn — Stargazing Event',
       platform: 'Ozone Space (in association with ISRO)',
+      detail: 'Rajasthan International Centre · 26 Sept 2026',
       year: '2026',
       pdfUrl: ozoneSpaceCertJpg as string,
     },
     {
-      index: '05',
+      index: '09',
+      name: 'Python Essentials 1',
+      platform: 'Cisco Networking Academy & Python Institute',
+      detail: 'Completed 19 Feb 2026',
+      year: '2026',
+      pdfUrl: ciscoPythonJpg as string,
+    },
+    {
+      index: '10',
       name: 'Python DSA Completion',
       platform: 'Unstop',
+      detail: 'Data Structures & Algorithms in Python',
       year: '2026',
       pdfUrl: unstopCertJpg as string,
     },
     {
-      index: '06',
+      index: '11',
+      name: 'HackTheRank Online Quiz Event',
+      platform: 'HackerRank',
+      detail: 'Certificate of Participation',
+      year: 'Verified',
+      pdfUrl: hackerRankQuizJpg as string,
+    },
+    {
+      index: '12',
       name: 'Enhancing Soft Skills and Personality',
       platform: 'NPTEL — IIT Roorkee',
+      detail: 'National Certification Course',
       year: '2026',
       pdfUrl: nptelCertPdf as string,
     },
     {
-      index: '07',
+      index: '13',
       name: 'The Science of Happiness and Well-being',
       platform: 'NPTEL — IIT Kharagpur',
+      detail: 'National Certification Course',
       year: '2025',
       pdfUrl: nptelHappinessCertPdf as string,
-    },
-    {
-      index: '08',
-      name: 'IAENG Official Membership (Member #562225)',
-      platform: 'International Association of Engineers (IAENG)',
-      year: '2026',
-      pdfUrl: iaengCertPdf as string,
     },
   ];
 
@@ -122,8 +176,8 @@ export function Certificates() {
           </div>
           <div className="md:col-span-4">
             <p className="font-body text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm md:ml-auto">
-              Verified certificates, hackathon honors, ISRO-associated stargazing recognition, and
-              Credly digital badges.
+              Verified certificates, national hackathons, AI masterclasses, IAENG membership, ISRO-associated
+              events, and Credly digital badges.
             </p>
           </div>
         </div>
@@ -153,9 +207,14 @@ export function Certificates() {
                 <h3 className="font-headline text-base sm:text-lg font-bold text-foreground mb-1.5 leading-snug group-hover:text-secondary transition-colors">
                   {cert.name}
                 </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground mb-6">
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   {cert.platform}
                 </p>
+                {cert.detail && (
+                  <p className="text-[11px] font-mono text-foreground/70 mt-2 mb-5">
+                    {cert.detail}
+                  </p>
+                )}
               </div>
 
               <div className="flex items-center gap-2.5 pt-4 border-t border-border">
@@ -242,6 +301,7 @@ export function Certificates() {
                   </h3>
                   <p className="text-xs text-muted-foreground font-body mt-0.5">
                     {activeCert.platform} ({activeCert.year})
+                    {activeCert.detail ? ` — ${activeCert.detail}` : ''}
                   </p>
                 </div>
                 <button

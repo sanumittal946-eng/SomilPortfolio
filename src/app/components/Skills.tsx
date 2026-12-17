@@ -57,7 +57,7 @@ export function Skills() {
         { name: 'C Language', icon: CLogo },
         { name: 'Flutter', icon: FlutterLogo },
       ],
-      tags: ['UI Systems', 'Responsive Design', 'Algorithms', 'REST APIs'],
+      tags: ['UI Systems', 'Responsive Design', 'Python & DSA', 'REST APIs'],
     },
   ];
 
