@@ -14,6 +14,7 @@ import upEducatorsAiPng from '../../assets/upEducators Google AI Masterclass.png
 import devcationDelhiJpg from '../../assets/Devcation Delhi 2026 Certificate.jpg';
 import nexoraManipalJpg from '../../assets/Nexora 26 Manipal University Certificate.jpg';
 import hackerRankQuizJpg from '../../assets/HackerRank HackTheRank Certificate.jpg';
+import googleCloudGenAiJpg from '../../assets/Google Cloud Generative AI Leader.jpg';
 
 interface CertificateItem {
   index: string;
@@ -51,6 +52,14 @@ export function Certificates() {
     },
     {
       index: '02',
+      name: 'Google Cloud Career Launchpad — Generative AI Leader',
+      platform: 'Google Cloud Learning Services',
+      detail: 'Completed Courses & Labs · ID: MyhdomQX (16 Nov 2025)',
+      year: '2025',
+      pdfUrl: googleCloudGenAiJpg as string,
+    },
+    {
+      index: '03',
       name: 'Google for Education AI Implementation Program',
       platform: 'upEducators · Google for Education Partner',
       detail: '2-Hour Student AI Masterclass · 18 Apr 2026',
@@ -58,7 +67,7 @@ export function Certificates() {
       pdfUrl: upEducatorsAiPng as string,
     },
     {
-      index: '03',
+      index: '04',
       name: "1st Place — Let's Hack It Hackathon",
       platform: 'GDG On Campus, Poornima University',
       detail: 'Winner — Built Code Connect Collaborative Platform',
@@ -66,7 +75,7 @@ export function Certificates() {
       pdfUrl: gdgCertJpeg as string,
     },
     {
-      index: '04',
+      index: '05',
       name: 'Devcation Delhi 2026',
       platform: 'GDG On Campus (IGDTUW × IIT Delhi)',
       detail: 'Certificate of Participation · Poornima University, Jaipur',
@@ -74,7 +83,7 @@ export function Certificates() {
       pdfUrl: devcationDelhiJpg as string,
     },
     {
-      index: '05',
+      index: '06',
       name: "Nexora'26 Hackathon (Team Code Masters)",
       platform: 'Manipal University Jaipur · Cyber Space Club × Rabbitt AI',
       detail: 'Participated representing Team Code Masters',
@@ -82,7 +91,7 @@ export function Certificates() {
       pdfUrl: nexoraManipalJpg as string,
     },
     {
-      index: '06',
+      index: '07',
       name: 'Web Development Intern',
       platform: 'Codveda Technologies',
       detail: 'Production Web Engineering Internship',
@@ -90,7 +99,7 @@ export function Certificates() {
       pdfUrl: codvedaCertPdf as string,
     },
     {
-      index: '07',
+      index: '08',
       name: 'IAENG Official Membership (Member #562225)',
       platform: 'International Association of Engineers (IAENG)',
       detail: 'Official Member Since 10 April 2026',
@@ -98,7 +107,7 @@ export function Certificates() {
       pdfUrl: iaengCertPdf as string,
     },
     {
-      index: '08',
+      index: '09',
       name: 'Moonlight Meets Saturn — Stargazing Event',
       platform: 'Ozone Space (in association with ISRO)',
       detail: 'Rajasthan International Centre · 26 Sept 2026',
@@ -106,7 +115,7 @@ export function Certificates() {
       pdfUrl: ozoneSpaceCertJpg as string,
     },
     {
-      index: '09',
+      index: '10',
       name: 'Python Essentials 1',
       platform: 'Cisco Networking Academy & Python Institute',
       detail: 'Completed 19 Feb 2026',
@@ -114,7 +123,7 @@ export function Certificates() {
       pdfUrl: ciscoPythonJpg as string,
     },
     {
-      index: '10',
+      index: '11',
       name: 'Python DSA Completion',
       platform: 'Unstop',
       detail: 'Data Structures & Algorithms in Python',
@@ -122,7 +131,7 @@ export function Certificates() {
       pdfUrl: unstopCertJpg as string,
     },
     {
-      index: '11',
+      index: '12',
       name: 'HackTheRank Online Quiz Event',
       platform: 'HackerRank',
       detail: 'Certificate of Participation',
@@ -130,7 +139,7 @@ export function Certificates() {
       pdfUrl: hackerRankQuizJpg as string,
     },
     {
-      index: '12',
+      index: '13',
       name: 'Enhancing Soft Skills and Personality',
       platform: 'NPTEL — IIT Roorkee',
       detail: 'National Certification Course',
@@ -138,7 +147,7 @@ export function Certificates() {
       pdfUrl: nptelCertPdf as string,
     },
     {
-      index: '13',
+      index: '14',
       name: 'The Science of Happiness and Well-being',
       platform: 'NPTEL — IIT Kharagpur',
       detail: 'National Certification Course',

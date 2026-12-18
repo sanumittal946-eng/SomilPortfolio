@@ -62,8 +62,8 @@ export function Education() {
     {
       period: '2025 – 2026',
       role: 'HACKATHONS & AI PROGRAMS',
-      organization: 'GDG · IIT Delhi · Manipal Univ · Google for Education',
-      details: "1st Place Let's Hack It (GDG PU), Devcation Delhi '26 (IGDTUW × IITD), Nexora'26 (Team Code Masters), HackTheRank & Google AI Masterclass",
+      organization: 'Google Cloud · GDG · IIT Delhi · Manipal Univ',
+      details: "Google Cloud GenAI Leader, 1st Place Let's Hack It (GDG PU), Devcation Delhi '26, Nexora'26 (Team Code Masters), HackTheRank & Google AI Masterclass",
       icon: Trophy,
     },
   ];
@@ -163,7 +163,7 @@ export function Education() {
                 CREDLY BADGES
               </p>
               <p className="font-body text-xs text-muted-foreground mt-1">
-                Plus 13 Verified Certificates &amp; 1st Place GDG Win
+                Plus 14 Verified Certificates &amp; 1st Place GDG Win
               </p>
             </motion.div>
           </div>
