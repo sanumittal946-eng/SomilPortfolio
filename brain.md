@@ -55,7 +55,6 @@ graph TD
   components --> Projects[Projects.tsx]
   components --> Certificates[Certificates.tsx]
   components --> Contact[Contact.tsx]
-  components --> AiCopilot[AiAssistant.tsx]
   components --> Others[About.tsx, Skills.tsx, Education.tsx, Footer.tsx, Header.tsx]
   
   styles --> indexCSS[index.css]
@@ -89,7 +88,7 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 ## 🧩 Detailed Component Analysis
 
 ### 1. Main Wrapper & Global Controls
-- **[App.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/App.tsx):** Assembles the kinetic editorial flow (`Hero` -> `Projects` -> `Skills` -> `Education` -> `Certificates` -> `About` -> `Contact` -> `Footer`) with `<ThreeDBackground />`, Sonner `<Toaster />`, and `<AiAssistant />`.
+- **[App.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/App.tsx):** Assembles the kinetic editorial flow (`Hero` -> `Projects` -> `Skills` -> `Education` -> `Certificates` -> `About` -> `Contact` -> `Footer`) with `<ThreeDBackground />` and Sonner `<Toaster />`.
 - **[ThreeDScrollSection.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/ThreeDScrollSection.tsx):** Scroll-linked 3D spatial depth (`useScroll` + `useSpring` driving scale, vertical drift, and subtle perspective `rotateX`).
 
 ### 2. Deep Scroll-Parallax Background & Progress Bar
@@ -132,17 +131,7 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
     - Uses `mode: 'no-cors'` configuration for secure execution without CORS blockage.
   - Displays toast success confirmations and resets form fields on success.
 
-### 10. Interactive AI Assistant (Realistic & Clean)
-- **[AiAssistant.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/AiAssistant.tsx):**
-  - Persistent floating AI launcher button (`AI Assistant`) with glowing online radar indicator.
-  - Expands into an interactive cybernetic glass terminal dialog (`SOMIL-AI`).
-  - **Clean & Realistic UI:** Removed unwanted debug indicators, artificial tags (`REAL-TIME AI CONNECTED · GROQ`, `Gemini 2.5`), and replaced the header status with a professional `● Online` emerald indicator.
-  - **Secret Key Security:** Removed the GUI key settings drawer and key icon button completely. The API key is stored securely in environment variables (`.env`) and loaded via `import.meta.env.VITE_GEMINI_API_KEY` without ever being exposed to visitors.
-  - **Natural Conversation & Formatted Rendering:** Updated `SYSTEM_INSTRUCTION` to strictly forbid rigid markdown tables and pipe matrices. Added `renderFormattedContent()` to natively format paragraphs, bold text, inline code, and clean bullet lists.
-  - **High-Performance AI Inference:** Connects directly to Groq Cloud / Gemini endpoints with fallback to local profile knowledge base for instant responses.
-  - Direct actionable jump links that scroll visitors smoothly to target sections.
-
-### 11. 404 Page & Error Resilience
+### 10. 404 Page & Error Resilience
 - **[public/404.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/404.html):**
   - Ultra-clean, minimal, zero-clutter 404 page: large bold `404`, `Page Not Found` heading, concise subtitle, and a single `Back to Home` button pointing to `/`.
   - Zero external dependencies with embedded styling and fast loading.
@@ -170,8 +159,7 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 - **Build & Deploy Process:**
   1. Connected GitHub repository (`sanumittal946-eng/SomilPortfolio`, `main` branch) to Cloudflare.
   2. Build command: `npm run build`, output directory: `dist`.
-  3. Cloudflare Environment Variables: `VITE_GEMINI_API_KEY` and `VITE_GROQ_API_KEY`.
-  4. Static assets ([public/404.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/404.html), [public/privacy.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/privacy.html), [public/favicon.png](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/favicon.png), [public/robots.txt](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/robots.txt), [public/sitemap.xml](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/sitemap.xml), [public/google2edbbd014dcf820f.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/google2edbbd014dcf820f.html)) deploy automatically alongside bundled JS/CSS/media assets.
+  3. Static assets ([public/404.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/404.html), [public/privacy.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/privacy.html), [public/favicon.png](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/favicon.png), [public/robots.txt](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/robots.txt), [public/sitemap.xml](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/sitemap.xml), [public/google2edbbd014dcf820f.html](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/public/google2edbbd014dcf820f.html)) deploy automatically alongside bundled JS/CSS/media assets.
 
 ---
 
@@ -228,6 +216,7 @@ The visual style is configured inside [theme.css](file:///c:/Users/sanum/Downloa
 - **Kinetic Editorial Depth Redesign (Screen-Recording Style):** Rebuilt the entire portfolio to mirror the high-contrast light editorial motion system (`#F4F4F1` canvas, `#121212` obsidian headlines in *Barlow Condensed*, and `#FF4D00` International Orange accents) with multi-layered 3D scroll parallax (`ThreeDBackground.tsx`, `ThreeDScrollSection.tsx`), top hairline orange scroll progress indicator, circular two-line hamburger triggering a floating `#141414` popover nav (`Header.tsx`), staggered split-letter masked Hero display typography + 3D layered portrait clip wipe + Figma-style corner-handle typewriter code box (`Hero.tsx`, `Hero3DModel.tsx`), 3-card depth-scaled `FEATURED WORK` carousel (`Projects.tsx`), 3-pillar Solutions (`Skills.tsx`), `MY EXPERIENCE` with rolling odometer counters (`Education.tsx`), full-width `#ff4d00` hover-sweep social banners (`About.tsx`), and giant `LET'S TALK ↗` CTA (`Contact.tsx`).
 - **Workspace Cleanup & Consolidation:** Merged `src/styles/{fonts.css,tailwind.css,theme.css,index.css}` into a single unified [src/styles/index.css](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/styles/index.css), removed unused helpers/assets (`useInView.ts`, `image.jpg`, `LinkedIn.svg`, `ATTRIBUTIONS.md`), and pruned dead exports from [TechLogos.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/components/TechLogos.tsx).
 - **Cloudflare Migration:** Removed `.github/workflows/deploy.yml`, updated Vite `base` from `/SomilPortfolio/` to `/` in [vite.config.ts](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/vite.config.ts), updated routing and error/privacy redirects (`App.tsx`, `NotFound.tsx`, `ErrorBoundary.tsx`, `PrivacyPolicy.tsx`, `public/404.html`, `public/privacy.html`), added `public/favicon.png` and `public/google2edbbd014dcf820f.html`, and updated SEO metadata/sitemap URLs (`index.html`, `public/robots.txt`, `public/sitemap.xml`) to `https://somilportfolio.sanumittal946.workers.dev/`.
+- **AI Assistant Removal:** Removed `AiAssistant.tsx` and its mount/import in [App.tsx](file:///c:/Users/sanum/Downloads/Create%20Personal%20Portfolio%20Website/src/app/App.tsx), making the portfolio 100% static without client-side LLM API calls.
 
 ### 📋 Pending / Future Enhancements
 - [ ] Optimize 3D brain images / media sizes to reduce site load times on mobile.

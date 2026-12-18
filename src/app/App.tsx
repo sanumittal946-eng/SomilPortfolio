@@ -10,7 +10,6 @@ import { Certificates } from './components/Certificates';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ThreeDBackground } from './components/ThreeDBackground';
-import { AiAssistant } from './components/AiAssistant';
 import { ThreeDScrollSection } from './components/ThreeDScrollSection';
 import { NotFound } from './components/NotFound';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -117,7 +116,6 @@ export default function App() {
             </ThreeDScrollSection>
           </main>
           <Footer onOpenPrivacy={handleOpenPrivacy} />
-          <AiAssistant />
         </div>
       )}
     </ErrorBoundary>
