@@ -1,6 +1,14 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { useEffect, useState } from 'react';
-import { Award, ExternalLink, BadgeCheck, X, Eye } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  Award,
+  ExternalLink,
+  BadgeCheck,
+  X,
+  Eye,
+  ArrowLeft,
+  ArrowRight,
+} from 'lucide-react';
 import googleCertPdf from '../../assets/Google Certified.pdf';
 import nptelCertPdf from '../../assets/NPTEL Certificet.pdf';
 import nptelHappinessCertPdf from '../../assets/NPTEL - Certificete  The Science of Wellebing.pdf';
@@ -23,6 +31,170 @@ interface CertificateItem {
   detail?: string;
   year: string;
   pdfUrl: string;
+}
+
+interface HorizontalCarouselProps {
+  title: string;
+  countLabel: string;
+  icon?: ReactNode;
+  children: ReactNode;
+}
+
+function HorizontalCarousel({ title, countLabel, icon, children }: HorizontalCarouselProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0, moved: false });
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(true);
+  const [progress, setProgress] = useState(0);
+
+  const updateScrollState = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setCanLeft(el.scrollLeft > 4);
+    setCanRight(maxScroll - el.scrollLeft > 4);
+    setProgress(maxScroll > 0 ? Math.min(1, Math.max(0, el.scrollLeft / maxScroll)) : 1);
+  }, []);
+
+  useEffect(() => {
+    updateScrollState();
+    const el = trackRef.current;
+    if (!el) return;
+
+    const ro = new ResizeObserver(() => updateScrollState());
+    ro.observe(el);
+    window.addEventListener('resize', updateScrollState);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateScrollState);
+    };
+  }, [updateScrollState]);
+
+  const scrollTrack = (direction: 'left' | 'right') => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.max(280, Math.floor(el.clientWidth * 0.72));
+    el.scrollBy({
+      left: direction === 'right' ? step : -step,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('button, a, iframe')) return;
+    const el = trackRef.current;
+    if (!el) return;
+    dragStateRef.current = {
+      isDown: true,
+      startX: e.pageX - el.offsetLeft,
+      scrollLeft: el.scrollLeft,
+      moved: false,
+    };
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const state = dragStateRef.current;
+    const el = trackRef.current;
+    if (!state.isDown || !el) return;
+    const x = e.pageX - el.offsetLeft;
+    const walk = x - state.startX;
+    if (Math.abs(walk) > 6) state.moved = true;
+    el.scrollLeft = state.scrollLeft - walk * 1.15;
+  };
+
+  const handleMouseUpOrLeave = () => {
+    dragStateRef.current.isDown = false;
+  };
+
+  return (
+    <div>
+      {/* Carousel Header & Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
+        <div className="flex items-center gap-3 min-w-0">
+          {icon}
+          <h3 className="font-mono text-xs uppercase tracking-widest text-foreground font-semibold truncate">
+            {title}
+          </h3>
+          <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-muted border border-border text-muted-foreground whitespace-nowrap">
+            {countLabel}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-3 ml-auto">
+          <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            Drag or scroll &rarr;
+          </span>
+          <div className="flex items-center gap-2">
+            <motion.button
+              type="button"
+              onClick={() => scrollTrack('left')}
+              disabled={!canLeft}
+              whileHover={canLeft ? { scale: 1.07 } : undefined}
+              whileTap={canLeft ? { scale: 0.92 } : undefined}
+              aria-label={`Scroll ${title} left`}
+              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
+                canLeft
+                  ? 'bg-card border-border text-foreground hover:bg-secondary hover:text-white hover:border-secondary cursor-pointer depth-shadow-sm'
+                  : 'bg-muted/40 border-border/60 text-muted-foreground/40 cursor-not-allowed'
+              }`}
+            >
+              <ArrowLeft size={15} />
+            </motion.button>
+            <motion.button
+              type="button"
+              onClick={() => scrollTrack('right')}
+              disabled={!canRight}
+              whileHover={canRight ? { scale: 1.07 } : undefined}
+              whileTap={canRight ? { scale: 0.92 } : undefined}
+              aria-label={`Scroll ${title} right`}
+              className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
+                canRight
+                  ? 'bg-[#121212] hover:bg-secondary text-white cursor-pointer depth-shadow-sm'
+                  : 'bg-muted/40 border border-border/60 text-muted-foreground/40 cursor-not-allowed'
+              }`}
+            >
+              <ArrowRight size={15} />
+            </motion.button>
+          </div>
+        </div>
+      </div>
+
+      {/* Live Hairline Progress Track */}
+      <div className="w-full h-[2px] bg-border rounded-full overflow-hidden mb-6">
+        <div
+          className="h-full bg-secondary transition-[width] duration-150 ease-out"
+          style={{ width: `${Math.max(12, Math.round(progress * 100))}%` }}
+        />
+      </div>
+
+      {/* Horizontal Scroll Container with Subtle Edge Fade Masks */}
+      <div className="relative">
+        <div
+          className={`pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-background to-transparent z-10 transition-opacity duration-300 ${
+            canLeft ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+        <div
+          className={`pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent z-10 transition-opacity duration-300 ${
+            canRight ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
+        <div
+          ref={trackRef}
+          onScroll={updateScrollState}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUpOrLeave}
+          onMouseLeave={handleMouseUpOrLeave}
+          className="flex gap-5 overflow-x-auto hide-scrollbar snap-x snap-mandatory scroll-smooth py-2 px-1 select-none cursor-grab active:cursor-grabbing"
+        >
+          {children}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function Certificates() {
@@ -191,79 +363,96 @@ export function Certificates() {
           </div>
         </div>
 
-        {/* Certificate Cards Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-16">
-          {certificates.map((cert, idx) => (
-            <motion.div
-              key={cert.name}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
-              whileHover={{ y: -4 }}
-              className="p-6 rounded-2xl bg-card border border-border hover:border-secondary/50 transition-all depth-shadow-sm hover:depth-shadow-lg flex flex-col justify-between group"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-10 h-10 rounded-xl bg-muted border border-border group-hover:bg-secondary group-hover:text-white group-hover:border-secondary flex items-center justify-center text-secondary transition-colors">
-                    <Award size={19} strokeWidth={1.75} />
+        {/* Horizontal Certificates Carousel */}
+        <div className="mb-16">
+          <HorizontalCarousel
+            title="Verified Certificates"
+            countLabel={`${certificates.length} Documents`}
+            icon={<Award size={18} className="text-secondary flex-shrink-0" />}
+          >
+            {certificates.map((cert, idx) => (
+              <motion.div
+                key={cert.name}
+                initial={{ opacity: 0, x: 24, scale: 0.96 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: Math.min(idx * 0.04, 0.28) }}
+                whileHover={{ y: -6 }}
+                className="relative overflow-hidden flex-shrink-0 w-[84vw] sm:w-[350px] lg:w-[375px] snap-start p-6 rounded-2xl bg-card border border-border hover:border-secondary/60 transition-all depth-shadow-sm hover:depth-shadow-lg flex flex-col justify-between group"
+              >
+                {/* Top International Orange Accent Wipe on Hover */}
+                <span className="absolute top-0 left-0 right-0 h-[3px] bg-secondary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-10 h-10 rounded-xl bg-muted border border-border group-hover:bg-secondary group-hover:text-white group-hover:border-secondary flex items-center justify-center text-secondary transition-colors">
+                        <Award size={19} strokeWidth={1.75} />
+                      </div>
+                      <span className="font-mono text-[11px] font-semibold text-muted-foreground">
+                        #{cert.index}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] text-muted-foreground bg-muted px-2.5 py-1 rounded-full border border-border">
+                      {cert.year}
+                    </span>
                   </div>
-                  <span className="font-mono text-[11px] text-muted-foreground bg-muted px-2.5 py-1 rounded-full border border-border">
-                    {cert.year}
-                  </span>
+
+                  <h3 className="font-headline text-base sm:text-lg font-bold text-foreground mb-1.5 leading-snug group-hover:text-secondary transition-colors">
+                    {cert.name}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground">
+                    {cert.platform}
+                  </p>
+                  {cert.detail && (
+                    <p className="text-[11px] font-mono text-foreground/70 mt-2 mb-5">
+                      {cert.detail}
+                    </p>
+                  )}
                 </div>
 
-                <h3 className="font-headline text-base sm:text-lg font-bold text-foreground mb-1.5 leading-snug group-hover:text-secondary transition-colors">
-                  {cert.name}
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground">
-                  {cert.platform}
-                </p>
-                {cert.detail && (
-                  <p className="text-[11px] font-mono text-foreground/70 mt-2 mb-5">
-                    {cert.detail}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex items-center gap-2.5 pt-4 border-t border-border">
-                <button
-                  onClick={() => setActiveCert(cert)}
-                  className="flex-1 px-4 py-2.5 rounded-lg bg-[#121212] hover:bg-secondary text-white text-xs font-headline font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Eye size={13} />
-                  <span>Preview</span>
-                </button>
-                <a
-                  href={cert.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-lg bg-card border border-border hover:border-foreground/40 text-foreground transition-colors flex items-center justify-center"
-                  title="Open in new tab"
-                >
-                  <ExternalLink size={14} />
-                </a>
-              </div>
-            </motion.div>
-          ))}
+                <div className="flex items-center gap-2.5 pt-4 border-t border-border mt-4">
+                  <button
+                    onClick={() => setActiveCert(cert)}
+                    className="flex-1 px-4 py-2.5 rounded-lg bg-[#121212] hover:bg-secondary text-white text-xs font-headline font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <Eye size={13} />
+                    <span>Preview</span>
+                  </button>
+                  <a
+                    href={cert.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-lg bg-card border border-border hover:border-foreground/40 text-foreground transition-colors flex items-center justify-center"
+                    title="Open in new tab"
+                  >
+                    <ExternalLink size={14} />
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </HorizontalCarousel>
         </div>
 
-        {/* Credly Digital Badges */}
+        {/* Horizontal Credly Digital Badges Carousel */}
         <div>
-          <div className="flex items-center gap-3 mb-7">
-            <BadgeCheck size={18} className="text-secondary" />
-            <h3 className="font-mono text-xs uppercase tracking-widest text-foreground font-semibold">
-              Verified Credly Badges
-            </h3>
-            <div className="flex-1 h-px bg-border" />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
-            {credlyBadges.map((badge) => (
-              <div
+          <HorizontalCarousel
+            title="Verified Credly Badges"
+            countLabel={`${credlyBadges.length} Badges`}
+            icon={<BadgeCheck size={18} className="text-secondary flex-shrink-0" />}
+          >
+            {credlyBadges.map((badge, idx) => (
+              <motion.div
                 key={badge.id}
-                className="rounded-2xl border border-border bg-white dark:bg-card p-5 depth-shadow-sm hover:border-secondary/40 transition-all flex flex-col items-center justify-between gap-3"
+                initial={{ opacity: 0, x: 24, scale: 0.96 }}
+                whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: Math.min(idx * 0.04, 0.28) }}
+                whileHover={{ y: -6 }}
+                className="relative overflow-hidden flex-shrink-0 w-[235px] sm:w-[250px] snap-start rounded-2xl border border-border bg-white dark:bg-card p-5 depth-shadow-sm hover:depth-shadow-lg hover:border-secondary/60 transition-all flex flex-col items-center justify-between gap-3 group"
               >
+                <span className="absolute top-0 left-0 right-0 h-[3px] bg-secondary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+
                 <div
                   data-iframe-width={badge.width}
                   data-iframe-height={badge.height}
@@ -280,9 +469,9 @@ export function Certificates() {
                   <ExternalLink size={12} />
                   <span>Verify on Credly</span>
                 </a>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </HorizontalCarousel>
         </div>
       </div>
 
